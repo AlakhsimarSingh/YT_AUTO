@@ -1,0 +1,14 @@
+{
+ "id": "Ep05-LeavingSoon",
+ "title": "Leaving Soon",
+ "part": 5,
+ "stage": "failed",
+ "round": 0,
+ "problems": [
+  {
+   "check": "critic",
+   "what": "\"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line."
+  }
+ ],
+ "at": "2026-11-21T14:48:50.061Z"
+}

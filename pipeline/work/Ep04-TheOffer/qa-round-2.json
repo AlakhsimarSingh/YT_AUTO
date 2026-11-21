@@ -1,0 +1,10 @@
+{
+ "stage": "draft",
+ "ok": false,
+ "problems": [
+  {
+   "where": "Ep04-TheOffer: tension no shot runs longer than 3s inside a stretch of tension",
+   "what": "AssertionError: expected [ …(2) ] to deeply equal []"
+  }
+ ]
+}

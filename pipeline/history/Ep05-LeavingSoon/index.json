@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:40:54.391Z",
+  "by": "writer",
+  "why": "First draft, from the season plan",
+  "file": ""
+ },
+ {
+  "n": 2,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:45:10.824Z",
+  "by": "writer",
+  "why": "Revised for the Critic: Mira's line \"I've got twenty-five days left on my own countdown\" is exposition for the viewer; a real person wouldn't describe their life as a \"countdown\" in casual conversation. Fix: Change to something like \"I'm on a similar clock myself.\"",
+  "file": "pipeline/history/Ep05-LeavingSoon/2-screenplay-before.md"
+ },
+ {
+  "n": 3,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:46:05.359Z",
+  "by": "writer",
+  "why": "Revised for the Critic: \"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line.",
+  "file": "pipeline/history/Ep05-LeavingSoon/3-screenplay-before.md"
+ },
+ {
+  "n": 4,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:48:50.061Z",
+  "by": "writer",
+  "why": "Revised for the Critic: The setting is the village square, but the season plan specifies the bridge. Since Episodes 3 and 4 also take place in the square, this creates visual monotony for the viewer. Fix: Move the scene to the bridge to provide a visual break and lean into the 'crossing' metaphor.",
+  "file": "pipeline/history/Ep05-LeavingSoon/4-screenplay-before.md"
+ }
+]

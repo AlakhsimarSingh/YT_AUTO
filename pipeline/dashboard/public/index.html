@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Willowmere</title>
+    <meta name="theme-color" content="#120c10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7efe6" media="(prefers-color-scheme: light)" />
+    <!-- Add to Home Screen on iPhone: opens full screen, like an app -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Willowmere" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="ambience"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+    <div class="grain"></div>
+    <div class="app">
+      <nav class="sidebar glass" id="sidebar"></nav>
+      <main class="main" id="main"><div class="skeleton"></div></main>
+    </div>
+    <div class="navbar glass" id="navbar"></div>
+    <nav class="tabbar glass" id="tabbar"></nav>
+    <div class="toasts" id="toasts"></div>
+    <div id="sheet-root"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

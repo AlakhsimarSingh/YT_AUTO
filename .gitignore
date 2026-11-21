@@ -1,0 +1,16 @@
+node_modules/
+out/
+.remotion/
+*.log
+tools/tts/.venv/
+tools/tts/tmp/
+__pycache__/
+pipeline/.env
+pipeline/state/
+tools/tts/requirements.cpu.txt
+# Books are re-downloaded from Project Gutenberg when needed (digests are kept).
+seasons/*/book.txt
+pipeline/work/*/.lock
+# Generated from code by `npm run audio` (byte-identical; fingerprints in assets.lock.json).
+public/audio/
+.tmp.ts

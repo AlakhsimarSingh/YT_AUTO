@@ -1,0 +1,18 @@
+{
+ "id": "s1-thirty-days",
+ "title": "Thirty Days",
+ "number": 1,
+ "books": [
+  "Persuasion (Jane Austen, 1817)",
+  "Cranford (Elizabeth Gaskell, 1853)",
+  "Great Expectations (Charles Dickens, 1861), one image"
+ ],
+ "episodes": [
+  "Ep00-Unplayed",
+  "Ep01-ThirtyDays",
+  "Ep02-Notes",
+  "Ep03-Stolen",
+  "Ep04-TheOffer",
+  "Ep05-LeavingSoon"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "village-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cinematic cozy village drama rendered from code (Remotion + React Three Fiber).",
+  "scripts": {
+    "studio": "remotion studio",
+    "check": "tsc --noEmit && vitest run",
+    "setup": "tsx scripts/setup.ts",
+    "assets:lock": "tsx scripts/assets.ts lock",
+    "assets:verify": "tsx scripts/assets.ts verify",
+    "build:all": "npm run voices && npm run audio && npm run check && npm run assets:verify && tsx scripts/render-all.ts",
+    "test": "vitest run",
+    "render:vibe": "npm run check && remotion render VibeTest out/vibe-test.mp4",
+    "render:cast": "npm run check && remotion still CastLineup out/cast-lineup.png --frame=45",
+    "voices": "tsx scripts/voices.ts",
+    "audio": "tsx scripts/audio.ts",
+    "review": "tsx scripts/review.ts",
+    "publish-kit": "tsx scripts/publish-kit.ts",
+    "render:ep00": "npm run voices && npm run audio && npm run check && remotion render Ep00-Unplayed out/ep00-unplayed.mp4",
+    "render:ep01": "npm run voices && npm run audio && npm run check && remotion render Ep01-ThirtyDays out/ep01-thirty-days.mp4",
+    "render:ep02": "npm run voices && npm run audio && npm run check && remotion render Ep02-Notes out/ep02-notes.mp4",
+    "render:ep03": "npm run voices && npm run audio && npm run check && remotion render Ep03-Stolen out/ep03-stolen.mp4",
+    "render:portraits": "npm run check && remotion still CastPortraits out/cast-portraits.png --frame=10",
+    "render:faces": "npm run check && remotion still Expressions out/expressions.png --frame=10",
+    "still:vibe": "remotion still VibeTest out/vibe-test.png --frame=150",
+    "typecheck": "tsc --noEmit",
+    "render:brand": "npm run check && remotion still ProfilePicture out/brand/profile-picture.png && remotion still ChannelBanner out/brand/youtube-banner.png && remotion render Trailer out/brand/trailer.mp4",
+    "pipeline": "tsx pipeline/cli.ts",
+    "pipeline:bench": "tsx pipeline/bench.ts",
+    "oracle:create": "tsx deploy/oracle/create-instance.ts",
+    "dashboard": "tsx pipeline/dashboard/server.ts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.536",
+    "@remotion/three": "4.0.536",
+    "postprocessing": "6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.536",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "19.2.2",
+    "@types/three": "0.186.0",
+    "kokoro-js": "1.2.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": "24.13.0"
+  }
+}

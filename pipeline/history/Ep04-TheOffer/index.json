@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:17:26.474Z",
+  "by": "writer",
+  "why": "First draft, from the season plan",
+  "file": ""
+ },
+ {
+  "n": 2,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:20:27.281Z",
+  "by": "writer",
+  "why": "First draft, from the season plan",
+  "file": "pipeline/history/Ep04-TheOffer/2-screenplay-before.md"
+ },
+ {
+  "n": 3,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:23:39.014Z",
+  "by": "writer",
+  "why": "Revised for the Critic: The hidden clue (apricot rose) is listed in the header but is missing from the scene directions. It needs to be placed in the environment—e.g., on Tobin's toolbox—so it can be filmed, while ensuring no camera or character points it out.",
+  "file": "pipeline/history/Ep04-TheOffer/3-screenplay-before.md"
+ },
+ {
+  "n": 4,
+  "kind": "screenplay",
+  "at": "2026-11-21T14:28:19.932Z",
+  "by": "writer",
+  "why": "Revised for the Critic: The line 'You have the exact same paper, Mayor' is a logic error; she is noticing the logo/letterhead, not the physical piece of paper. Change to 'That's the same letterhead, Mayor' or 'You've got the same paper.'",
+  "file": "pipeline/history/Ep04-TheOffer/4-screenplay-before.md"
+ },
+ {
+  "n": 5,
+  "kind": "script",
+  "at": "2026-11-21T14:38:30.237Z",
+  "by": "director",
+  "why": "Directed from the screenplay",
+  "file": ""
+ }
+]

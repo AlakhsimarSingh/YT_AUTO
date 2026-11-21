@@ -1,0 +1,6 @@
+# Text files are stored with LF; audio and fonts are binary, never touched.
+* text=auto eol=lf
+*.wav binary
+*.ttf binary
+*.png binary
+*.mp4 binary
