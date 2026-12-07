@@ -13,5 +13,6 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "tests", "remotion.config.ts"]
+  "include": ["src", "scripts", "tests", "pipeline", "deploy", "remotion.config.ts"],
+  "exclude": ["node_modules", "pipeline/work"]
 }

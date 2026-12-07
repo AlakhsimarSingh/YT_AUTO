@@ -1,0 +1,134 @@
+# The Willowmere studio, on GitHub (see pipeline/studio.ts and docs/STUDIO.md).
+# Every hour, and whenever the dashboard on your phone asks for something:
+# do what was asked, make the next episode steps (writing, directing,
+# voices, render) until the time or the free AI quota runs out, save
+# everything back to the repo, and publish the dashboard to GitHub Pages.
+
+name: Studio
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "A dashboard action, as JSON (the dashboard fills this in)"
+        required: false
+        default: ""
+      minutes:
+        description: "How long to work, in minutes"
+        required: false
+        default: "300"
+
+# One studio run at a time; a new request waits for the current run.
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      WILLOWMERE_STUDIO: "1"
+      # A quota wait longer than this ends the step; the next run carries on.
+      WILLOWMERE_MAX_WAIT_MS: "900000"
+      WILLOWMERE_DEVICE: cpu
+      WILLOWMERE_CPU: "1"
+      REMOTION_GL: swangle
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Node packages
+        run: npm ci
+
+      # The voice tools (Python 3.14, CPU torch) and their models, cached between runs.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Cache the voice tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/tts/.venv
+            ~/.cache/huggingface
+          key: tts-${{ runner.os }}-py314-${{ hashFiles('tools/tts/requirements.lock.txt', 'tools/tts/models.py') }}
+      - name: Voice tools
+        run: npm run setup
+
+      - name: Browser for rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 >/dev/null
+          npx remotion browser ensure
+
+      - name: Music and sound (generated from code)
+        run: npm run audio
+
+      - name: Videos made so far
+        run: |
+          mkdir -p out
+          gh release download studio --dir out --pattern "*.mp4" --clobber || echo "No videos yet"
+          touch .studio-start
+
+      - name: Do what was asked
+        if: ${{ github.event.inputs.request != '' }}
+        env:
+          STUDIO_REQUEST: ${{ github.event.inputs.request }}
+        run: npx tsx pipeline/studio.ts apply
+
+      - name: Make episodes
+        run: npx tsx pipeline/studio.ts step --minutes "${{ github.event.inputs.minutes || '300' }}"
+
+      - name: Save the work
+        if: ${{ always() }}
+        run: |
+          git config user.name "willowmere-studio"
+          git config user.email "willowmere-studio@users.noreply.github.com"
+          git add -A pipeline seasons src/episodes/drafts src/generated public/voices tools/tts/refs assets.lock.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -q -m "studio: $(tail -n 1 pipeline/state/events.jsonl | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).text.slice(0,70))}catch{console.log("work saved")}})')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "Couldn't push the studio's work" && exit 1
+
+      - name: Keep new videos
+        if: ${{ always() }}
+        run: |
+          gh release view studio >/dev/null 2>&1 || gh release create studio --prerelease --title "Studio videos" --notes "Rendered episodes, kept by the studio (not posts)."
+          for f in out/*.mp4; do
+            [ -e "$f" ] || continue
+            if [ "$f" -nt .studio-start ]; then gh release upload studio "$f" --clobber; fi
+          done
+
+      - name: Dashboard snapshot
+        if: ${{ always() }}
+        run: npx tsx pipeline/studio.ts snapshot _site
+
+      - uses: actions/configure-pages@v5
+        if: ${{ always() }}
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ always() }}
+        with:
+          path: _site
+      - id: pages
+        if: ${{ always() }}
+        uses: actions/deploy-pages@v4

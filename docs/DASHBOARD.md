@@ -41,7 +41,11 @@ The work runs in the background, one job at a time (`pipeline/jobs.ts`), and wai
 
 Links: `/?open=Ep02-Notes`, `/?open=Ep02-Notes&tab=screenplay`, `/#season`.
 
-## On your phone, from anywhere
+## On your phone, with the laptop off
+
+The studio can run on GitHub instead, with this same app as a website: see docs/STUDIO.md.
+
+## On your phone, from anywhere (laptop on)
 
 The dashboard only listens on its own machine. **Tailscale** (free for personal use) joins the server, your phone and your PC into a private network, with a proper HTTPS address. Nothing is opened to the internet, and there's no domain to buy.
 

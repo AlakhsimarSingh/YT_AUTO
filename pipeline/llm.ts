@@ -54,6 +54,17 @@ const writeJson = (path: string, v: unknown) => {
 };
 
 export class LlmError extends Error {}
+// Not an error: the free quota is used up and the wait is too long to sit
+// through here (on GitHub's runners a job can't sleep for hours). The job
+// goes back in the queue and a later run carries on.
+export class WaitLater extends Error {
+  constructor(
+    readonly why: string,
+    readonly until: Date,
+  ) {
+    super(`Waiting until ${until.toISOString()}: ${why}`);
+  }
+}
 
 // How long a rate-limited reply asks us to wait: Retry-After, or Google's
 // "retryDelay": "37s" in the error body.

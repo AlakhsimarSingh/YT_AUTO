@@ -30,12 +30,13 @@ export type EpisodeCard = {
 export const videoFile = (id: string) => `${id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}.mp4`;
 
 // Listing episodes means compiling them (a few seconds): cache it until a script changes.
-let cache: { key: string; list: { id: string; title: string; part: number; seconds: number | null; posterAt: number | null; draft: boolean }[] } | null = null;
+type ScriptCard = { id: string; title: string; part: number; seconds: number | null; posterAt: number | null; draft: boolean };
+let cache: { key: string; list: ScriptCard[] } | null = null;
 const scriptsKey = () => {
   const files = ["src/episodes", "src/episodes/drafts"].flatMap((d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".ts")).map((f) => `${d}/${f}`) : []));
   return files.map((f) => `${f}:${statSync(f).mtimeMs}`).join("|");
 };
-const listScripts = () => {
+const listScripts = (): ScriptCard[] => {
   const key = scriptsKey();
   if (cache?.key === key) return cache.list;
   const r = spawnSync("npx", ["tsx", "pipeline/list-episodes.ts"], { encoding: "utf8", shell: true, maxBuffer: 16 * 1024 * 1024 });

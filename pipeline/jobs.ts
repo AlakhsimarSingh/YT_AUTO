@@ -77,6 +77,8 @@ export const onIdle = (fn: () => void) => {
 // Start the next queued job if nothing is running (and we're not paused).
 let running: string | null = null;
 export const pump = () => {
+  // The GitHub studio runs the queue itself, one job after another, in the foreground.
+  if (process.env.WILLOWMERE_STUDIO) return;
   if (running || getControl().paused) return;
   const next = listJobs().find((j) => j.status === "queued");
   if (!next) return idle();

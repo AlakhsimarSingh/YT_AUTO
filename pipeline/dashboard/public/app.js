@@ -101,7 +101,44 @@ const scopeLabel = (s) => (s.kind === "agent" ? "Always" : s.kind === "season" ?
 // --- small helpers -------------------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Two homes for the same app. On the laptop (npm run dashboard) it talks to
+// its own server. On GitHub Pages (window.STUDIO, set by pipeline/studio.ts)
+// it reads the studio's last snapshot (data/*.json), and every change you
+// make starts the studio's GitHub job with your request: it's done there,
+// and the page catches up a few minutes later.
+const STUDIO = window.STUDIO || null;
+const GH_KEY = "wm-github-key";
+const ghKey = () => {
+  try {
+    return localStorage.getItem(GH_KEY) || "";
+  } catch {
+    return "";
+  }
+};
+const dataPath = (path) => `data/${path.split("?")[0].replace(/^\/api\//, "")}.json?v=${encodeURIComponent(S.version ?? "")}`;
+const mediaUrl = (file) => (STUDIO ? `media/${encodeURIComponent(file)}` : `/media/${encodeURIComponent(file)}`);
+const posterUrl = (file) => (STUDIO ? `media/posters/${encodeURIComponent(file)}.jpg` : `/poster/${encodeURIComponent(file)}`);
+const dispatch = async (method, path, body) => {
+  const key = ghKey();
+  if (!key) throw new Error("To change things from here, add your GitHub key in Settings.");
+  const r = await fetch(`https://api.github.com/repos/${STUDIO.repo}/actions/workflows/${STUDIO.workflow}/dispatches`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, accept: "application/vnd.github+json", "content-type": "application/json" },
+    body: JSON.stringify({ ref: STUDIO.ref || "main", inputs: { request: JSON.stringify({ method, path, body }) } }),
+  });
+  if (r.status === 401 || r.status === 403) throw new Error("GitHub didn't accept the key. Check it in Settings.");
+  if (!r.ok) throw new Error(`GitHub said ${r.status}`);
+  toast("Sent to the studio. It shows here in a few minutes.", I.hourglass);
+  return { ok: true, queued: true, studio: true };
+};
 const api = async (path, opts = {}) => {
+  if (STUDIO) {
+    const method = (opts.method || "GET").toUpperCase();
+    if (method !== "GET") return dispatch(method, path, opts.body ? JSON.parse(opts.body) : {});
+    const r = await fetch(dataPath(path), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 404 ? "Not in the studio's last snapshot yet" : `${r.status} ${path}`);
+    return r.json();
+  }
   const r = await fetch(path, { ...opts, headers: { "content-type": "application/json" } });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(body.error || `${r.status} ${path}`), { body });
@@ -222,7 +259,7 @@ const renderChrome = () => {
   $("#sidebar").innerHTML = `
     <div class="brand"><img src="/icon-180.png" alt="">Willowmere</div>
     ${TABS.map((t) => `<button class="side-item pressable ${S.tab === t.id ? "on" : ""}" data-tab="${t.id}">${t.icon}${t.title}</button>`).join("")}
-    <div class="side-foot"><span class="live ${S.live ? "" : "off"}"><i></i>${S.live ? "Live" : STILL ? "Snapshot" : "Reconnecting…"}</span></div>`;
+    <div class="side-foot"><span class="live ${S.live ? "" : "off"}"><i></i>${STUDIO ? (S.version ? `Studio · ${ago(S.version)}` : "Studio") : S.live ? "Live" : STILL ? "Snapshot" : "Reconnecting…"}</span></div>`;
   $("#tabbar").innerHTML = TABS.filter((t) => t.bar)
     .map((t) => `<button class="tab ${S.tab === t.id ? "on" : ""}" data-tab="${t.id}">${t.icon}<span>${t.title}</span></button>`)
     .join("");
@@ -267,6 +304,7 @@ const today = () => {
   return `
     ${titleRow("Today", new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date()), true)}
     <div class="grid stagger">
+      ${STUDIO && !ghKey() ? `<div class="banner"><span class="grow">You're looking at the studio on GitHub. To change anything from this device, add your GitHub key.</span><button class="btn small pressable" data-tab="settings">Settings</button></div>` : ""}
       <section class="card glass status">
         <div class="status-row"><span class="dot ${state}"></span><span class="status-word">${esc(word)}</span></div>
         <div class="status-what">${esc(what)}</div>
@@ -374,7 +412,7 @@ const episodes = () => {
               (e) => `
         <button class="ep glass pressable" data-open="${esc(e.id)}">
           <div class="ep-art">
-            ${e.video ? `<img loading="lazy" src="/poster/${encodeURIComponent(e.video)}" alt="" onerror="this.remove()">` : `<div class="placeholder">${I.wand}</div>`}
+            ${e.video ? `<img loading="lazy" src="${posterUrl(e.video)}" alt="" onerror="this.remove()">` : `<div class="placeholder">${I.wand}</div>`}
             <span class="part">Part ${e.part}</span>
             ${e.seconds ? `<span class="length">${fmtLen(e.seconds)}</span>` : ""}
           </div>
@@ -595,6 +633,15 @@ const settings = () => {
       <div class="row"><span class="icon-tile" style="background:var(--grey)">${I.cpu}</span><span class="grow">${esc(m.name)}<div class="small">${m.cores} cores · ${m.memoryGb} GB · up ${m.uptimeH} h</div></span><span class="meta">load ${m.load.toFixed(1)}</span></div>
       ${m.bench ? `<div class="row"><span class="icon-tile" style="background:var(--purple)">${I.film}</span><span class="grow">One episode takes<div class="small">${esc(m.bench.machine)}</div></span><span class="meta">${Math.round(m.bench.hoursPerEpisode * 60)} min</span></div>` : ""}
     </div>
+    ${
+      STUDIO
+        ? `<div class="section-title">GitHub key</div>
+    <div class="list glass">
+      <div class="row plain"><span class="grow small" style="font-size:14px">This studio runs on GitHub. To change anything from this device (approve, pause, ask an agent, edit), it needs a key that may start the studio's job, and nothing else. Make one at github.com → Settings → Developer settings → Fine-grained tokens: only the repository <b>${esc(STUDIO.repo)}</b>, permission <b>Actions: Read and write</b>. It stays on this device.</span></div>
+      <div class="row"><input class="select" type="password" autocomplete="off" placeholder="github_pat_…" data-gh-key value="${esc(ghKey())}" style="flex:1"><button class="btn small primary pressable" data-action="save-gh-key">Save</button></div>
+    </div>`
+        : ""
+    }
     <div class="section-title">On your phone</div>
     <div class="list glass"><div class="row plain"><span class="grow small" style="font-size:14px">In Safari, tap Share → <b>Add to Home Screen</b>. Willowmere then opens full screen, like an app.</span></div></div>`;
 };
@@ -613,7 +660,7 @@ const watchPanel = (d) => `
     <div>
       ${
         d.video
-          ? `<div class="player"><video src="/media/${encodeURIComponent(d.video)}" poster="/poster/${encodeURIComponent(d.video)}" controls playsinline preload="metadata"></video></div>`
+          ? `<div class="player"><video src="${mediaUrl(d.video)}" poster="${posterUrl(d.video)}" controls playsinline preload="metadata"></video></div>`
           : `<div class="no-video">${
             d.stage === "failed"
               ? "An agent couldn't get this one through the checks. Its notes are on the right."
@@ -991,6 +1038,15 @@ document.addEventListener("click", async (e) => {
     toast(key === "paused" ? (next ? "Pipeline paused" : "Pipeline resumed") : next ? "Approving automatically" : "You approve each episode", key === "paused" ? (next ? I.pause : I.play) : I.check);
     return refresh();
   }
+  if (a === "save-gh-key") {
+    try {
+      localStorage.setItem(GH_KEY, ($("[data-gh-key]")?.value || "").trim());
+      toast("Key saved on this device", I.check);
+    } catch {
+      toast("This browser won't keep the key", I.warn);
+    }
+    return;
+  }
   if (a === "toggle-producing") {
     const next = !S.overview.control.producing;
     S.overview.control.producing = next;
@@ -1035,8 +1091,28 @@ addEventListener("resize", () => placeThumbs(false));
 // Countdowns tick without re-rendering anything.
 setInterval(() => document.querySelectorAll("[data-countdown]").forEach((el) => (el.textContent = countdown(el.dataset.countdown))), 1000);
 
-// Live: the server says when something changed.
+// Live: the server says when something changed. In the GitHub studio, the
+// snapshot's version file is checked every 30 seconds instead.
 const connect = () => {
+  if (STUDIO) {
+    const check = async () => {
+      try {
+        const v = await (await fetch(`data/version.json?t=${Date.now()}`, { cache: "no-store" })).json();
+        S.live = true;
+        if (v.at !== S.version) {
+          const first = !S.version;
+          S.version = v.at;
+          if (!first) refresh();
+        }
+      } catch {
+        S.live = false;
+      }
+      renderChrome();
+    };
+    check();
+    setInterval(check, 30_000);
+    return;
+  }
   const es = new EventSource("/api/stream");
   es.onopen = () => {
     S.live = true;

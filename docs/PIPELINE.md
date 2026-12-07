@@ -22,7 +22,7 @@ book ─► Showrunner ─► season beat sheet ─► Critic
                 Analyst (weekly) ── suggestions ──────────────────┘ (and to Writer/Director)
 ```
 
-**Decided:** 3 posts a week (fixed). Episodes are approved automatically, with a switch to stop that at any time. Every story stays in Willowmere; new sets and characters are built by hand (Claude Code), never by the pipeline. Runs 24/7 on a free Oracle server (deploy/oracle/), or on the laptop.
+**Decided:** 3 posts a week (fixed). Episodes are approved automatically, with a switch to stop that at any time. Every story stays in Willowmere; new sets and characters are built by hand (Claude Code), never by the pipeline. Runs on GitHub with the laptop off (docs/STUDIO.md), or on the laptop.
 
 ## Phases
 

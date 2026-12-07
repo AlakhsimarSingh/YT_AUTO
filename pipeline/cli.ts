@@ -14,7 +14,7 @@ import { readFileSync, rmSync } from "node:fs";
 import { catalog } from "./catalog";
 import { direct } from "./agents/director";
 import { writeDraftIndex, draftFile } from "./drafts";
-import { createLlm, type Llm } from "./llm";
+import { createLlm, WaitLater, type Llm } from "./llm";
 import { logEvent, setActivity } from "./state";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -45,9 +45,13 @@ const need = (name: string) => {
 
 const minutes = (ms: number) => (ms >= 3_600_000 ? `${(ms / 3_600_000).toFixed(1)} h` : ms >= 60_000 ? `${Math.round(ms / 60_000)} min` : `${Math.round(ms / 1000)} s`);
 
+// WILLOWMERE_MAX_WAIT_MS (the GitHub studio): a longer wait ends the job
+// (it's put back in the queue) instead of sleeping through it.
+const MAX_WAIT = Number(process.env.WILLOWMERE_MAX_WAIT_MS ?? Infinity);
 const waitingLlm = () =>
   createLlm({
     onWait: (why, ms) => {
+      if (ms > MAX_WAIT) throw new WaitLater(why, new Date(Date.now() + ms));
       console.log(`  waiting ${minutes(ms)}: ${why}`);
       if (ms > 60_000) {
         setActivity({ state: "waiting", what: why, until: new Date(Date.now() + ms).toISOString() });
@@ -142,6 +146,13 @@ const runJob = async (id: string) => {
       return done(r.status === 0, r.status === 0 ? "Rendered." : "The render failed: see the log.");
     }
   } catch (e) {
+    if (e instanceof WaitLater) {
+      // Back in the queue, as it was: a later run picks it up.
+      saveJob({ ...readJob(id)!, status: "queued", started: undefined, result: `Waiting for the free quota (${e.why})` });
+      setActivity({ state: "waiting", what: e.why, until: e.until.toISOString() });
+      logEvent("wait", `${describe(job)}: waiting for the free quota until ${e.until.toISOString()}; it carries on then`, { id: job.owner });
+      process.exit(3);
+    }
     setActivity({ state: "idle", what: "Nothing running" });
     return done(false, e instanceof Error ? e.message : String(e));
   }
