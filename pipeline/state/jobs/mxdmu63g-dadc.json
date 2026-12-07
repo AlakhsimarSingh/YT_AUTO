@@ -1,0 +1,12 @@
+{
+ "kind": "rewrite",
+ "target": "script",
+ "owner": "Ep05-LeavingSoon",
+ "instruction": "Keep the script as it is. While the music is tense (from 34.4s), cut more often: the checks list exactly which shots run past 3 seconds; break each one up with a reaction close-up or a two-shot.",
+ "id": "mxdmu63g-dadc",
+ "status": "failed",
+ "created": "2026-12-07T18:57:26.621Z",
+ "started": "2026-12-07T18:57:26.632Z",
+ "ended": "2026-12-07T19:17:36.084Z",
+ "result": "Couldn't pass the checks in 6 rounds, so the script is as it was. 1 problem(s) are in the episode's rounds."
+}

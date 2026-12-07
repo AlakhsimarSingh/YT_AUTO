@@ -1,0 +1,99 @@
+{"at":"2026-11-20T22:52:42.093Z","kind":"control","text":"Paused","data":{"paused":true}}
+{"at":"2026-11-20T22:52:45.414Z","kind":"control","text":"Resumed","data":{"paused":false}}
+{"at":"2026-11-20T23:09:30.306Z","kind":"info","text":"Queued: Writer: Test request: make the opening line warmer.","data":{"id":"Ep02-Notes"}}
+{"at":"2026-11-20T23:09:31.675Z","kind":"error","text":"Failed: Writer: Test request: make the opening line warmer.. No AI key yet: add LLM_API_KEY to pipeline/.env (see pipeline/.env.example)","data":{"id":"Ep02-Notes"}}
+{"at":"2026-11-21T14:16:22.969Z","kind":"info","text":"The Writer started Ep04-TheOffer \"The Offer\"","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:19:42.498Z","kind":"info","text":"Next: Ep04-TheOffer \"The Offer\" is next in Thirty Days"}
+{"at":"2026-11-21T14:19:42.507Z","kind":"info","text":"Queued: Writer: the screenplay for Ep04-TheOffer","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:19:43.773Z","kind":"info","text":"The Writer started Ep04-TheOffer \"The Offer\"","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:28:19.933Z","kind":"info","text":"The Writer finished Ep04-TheOffer \"The Offer\" (3 drafts); the Critic is happy","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:28:19.934Z","kind":"info","text":"Done: Writer: the screenplay for Ep04-TheOffer. Screenplay written (3 drafts); next, the Director.","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:28:19.991Z","kind":"info","text":"Next: Ep04-TheOffer's screenplay is ready for the Director"}
+{"at":"2026-11-21T14:28:20.031Z","kind":"info","text":"Queued: Director: the script for Ep04-TheOffer","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:28:21.296Z","kind":"director","text":"Ep04-TheOffer: director round 1 (draft)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:29:39.700Z","kind":"director","text":"Ep04-TheOffer: 1 problem(s), sending them back","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:29:39.700Z","kind":"director","text":"Ep04-TheOffer: director round 2 (draft)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:30:47.523Z","kind":"director","text":"Ep04-TheOffer: 1 problem(s), sending them back","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:30:47.523Z","kind":"director","text":"Ep04-TheOffer: director round 3 (draft)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:31:51.284Z","kind":"director","text":"Ep04-TheOffer: 1 problem(s), sending them back","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:31:51.285Z","kind":"director","text":"Ep04-TheOffer: director round 4 (draft)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:33:23.629Z","kind":"director","text":"Ep04-TheOffer: 1 problem(s), sending them back","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:33:23.629Z","kind":"director","text":"Ep04-TheOffer: director round 5 (draft)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:34:19.761Z","kind":"director","text":"Ep04-TheOffer: the script passes; recording voices","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:38:30.238Z","kind":"director","text":"Ep04-TheOffer: every check passes after 5 round(s)","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:38:30.239Z","kind":"info","text":"Done: Director: the script for Ep04-TheOffer. Script made in 5 round(s); every check passes. Next, the render.","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:38:31.771Z","kind":"info","text":"Next: Ep04-TheOffer is checked and ready to render"}
+{"at":"2026-11-21T14:38:31.771Z","kind":"info","text":"Queued: Rendering Ep04-TheOffer","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:40:30.945Z","kind":"info","text":"Done: Rendering Ep04-TheOffer. Rendered.","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T14:40:30.983Z","kind":"info","text":"Next: Ep05-LeavingSoon \"Leaving Soon\" is next in Thirty Days"}
+{"at":"2026-11-21T14:40:30.983Z","kind":"info","text":"Queued: Writer: the screenplay for Ep05-LeavingSoon","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T14:40:32.070Z","kind":"info","text":"The Writer started Ep05-LeavingSoon \"Leaving Soon\"","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T14:48:50.062Z","kind":"error","text":"The Writer couldn't get Ep05-LeavingSoon past the Critic: \"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T14:48:50.063Z","kind":"error","text":"Failed: Writer: the screenplay for Ep05-LeavingSoon. The Critic still had problems after 4 drafts: \"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T14:48:50.099Z","kind":"info","text":"Ep05-LeavingSoon needs you: \"The Critic still had problems after 4 drafts: \"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line.\". Fix it, or run that step again from its page.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:20:54.864Z","kind":"info","text":"Ep05-LeavingSoon needs you: \"The Critic still had problems after 4 drafts: \"bridge\" isn't a set we have. Sets: square, garden, kitchen, flat. Move the scene to one of them, or put what's missing on a **Needs building:** line.\". Fix it, or run that step again from its page.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:20:56.285Z","kind":"info","text":"Queued: Rendering Ep04-TheOffer","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T16:20:56.571Z","kind":"info","text":"Queued: Writer: the screenplay for Ep05-LeavingSoon","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:22:44.128Z","kind":"info","text":"Done: Rendering Ep04-TheOffer. Rendered.","data":{"id":"Ep04-TheOffer"}}
+{"at":"2026-11-21T16:22:45.380Z","kind":"info","text":"The Writer started Ep05-LeavingSoon \"Leaving Soon\"","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:25:21.153Z","kind":"wait","text":"Waiting 1 min: bulk: server error 503"}
+{"at":"2026-11-21T16:26:42.558Z","kind":"wait","text":"Waiting 3 min: bulk: server error 503"}
+{"at":"2026-11-21T16:32:00.903Z","kind":"info","text":"The Writer finished Ep05-LeavingSoon \"Leaving Soon\" (1 draft); the Critic is happy","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:32:00.904Z","kind":"info","text":"Done: Writer: the screenplay for Ep05-LeavingSoon. Screenplay written (1 draft); next, the Director.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:32:00.948Z","kind":"info","text":"Next: Ep05-LeavingSoon's screenplay is ready for the Director"}
+{"at":"2026-11-21T16:32:00.948Z","kind":"info","text":"Queued: Director: the script for Ep05-LeavingSoon","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:32:02.127Z","kind":"director","text":"Ep05-LeavingSoon: director round 1 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-21T16:32:14.038Z","kind":"wait","text":"Waiting 15.5 h: smart: daily budget of 18 used; waiting for the reset at midnight Pacific"}
+{"at":"2026-11-22T08:07:48.747Z","kind":"director","text":"Ep05-LeavingSoon: 4 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:07:48.749Z","kind":"director","text":"Ep05-LeavingSoon: director round 2 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:12:13.462Z","kind":"director","text":"Ep05-LeavingSoon: 4 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:12:13.464Z","kind":"director","text":"Ep05-LeavingSoon: director round 3 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:21:13.558Z","kind":"director","text":"Ep05-LeavingSoon: 6 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:21:13.559Z","kind":"director","text":"Ep05-LeavingSoon: director round 4 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:22:58.120Z","kind":"director","text":"Ep05-LeavingSoon: 3 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:22:58.120Z","kind":"director","text":"Ep05-LeavingSoon: director round 5 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:27:59.760Z","kind":"director","text":"Ep05-LeavingSoon: 3 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:27:59.760Z","kind":"director","text":"Ep05-LeavingSoon: director round 6 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:32:18.081Z","kind":"director","text":"Ep05-LeavingSoon: 3 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:32:18.082Z","kind":"director","text":"Ep05-LeavingSoon: still failing after 6 rounds; draft moved to pipeline/work/Ep05-LeavingSoon","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:32:18.084Z","kind":"error","text":"Failed: Director: the script for Ep05-LeavingSoon. Couldn't pass the checks in 6 rounds: AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west) · Error: STACK_TRACE_ERROR","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-11-22T08:32:19.941Z","kind":"info","text":"Ep05-LeavingSoon needs you: \"Couldn't pass the checks in 6 rounds: AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west) · Error: STACK_TRACE_ERROR\". Fix it, or run that step again from its page.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:42:13.781Z","kind":"info","text":"Ep05-LeavingSoon needs you: \"Couldn't pass the checks in 6 rounds: AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west) · Error: STACK_TRACE_ERROR\". Fix it, or run that step again from its page.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:42:14.580Z","kind":"info","text":"Queued: Director: Keep the script as it is, but while the music is tense, cut more often: no shot ","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:42:15.753Z","kind":"director","text":"Ep05-LeavingSoon: director round 1 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:43:55.827Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:43:55.828Z","kind":"director","text":"Ep05-LeavingSoon: director round 2 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:45:47.624Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:45:47.625Z","kind":"director","text":"Ep05-LeavingSoon: director round 3 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:47:30.098Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:47:30.099Z","kind":"director","text":"Ep05-LeavingSoon: director round 4 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:50:07.267Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:50:07.268Z","kind":"director","text":"Ep05-LeavingSoon: director round 5 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:52:20.796Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:52:20.797Z","kind":"director","text":"Ep05-LeavingSoon: director round 6 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:54:13.751Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:54:13.753Z","kind":"director","text":"Ep05-LeavingSoon: still failing after 6 rounds; the original is back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:54:13.755Z","kind":"error","text":"Failed: Director: Keep the script as it is, but while the music is tense, cut more often: no shot . Couldn't pass the checks in 6 rounds, so the script is as it was. 1 problem(s) are in the episode's rounds.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:54:15.616Z","kind":"info","text":"Ep05-LeavingSoon needs you: \"Couldn't pass the checks in 6 rounds, so the script is as it was. 1 problem(s) are in the episode's rounds.\". Fix it, or run that step again from its page.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:57:26.630Z","kind":"info","text":"Queued: Director: Keep the script as it is. While the music is tense (from 34.4s), cut more often:","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T18:57:27.843Z","kind":"director","text":"Ep05-LeavingSoon: director round 1 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:00:50.993Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:00:50.994Z","kind":"director","text":"Ep05-LeavingSoon: director round 2 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:03:17.806Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:03:17.807Z","kind":"director","text":"Ep05-LeavingSoon: director round 3 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:05:39.863Z","kind":"director","text":"Ep05-LeavingSoon: the script passes; recording voices","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:11:09.804Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:11:09.806Z","kind":"director","text":"Ep05-LeavingSoon: director round 4 (final)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:14:14.599Z","kind":"director","text":"Ep05-LeavingSoon: 2 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:14:14.600Z","kind":"director","text":"Ep05-LeavingSoon: director round 5 (final)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:15:47.391Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:15:47.392Z","kind":"director","text":"Ep05-LeavingSoon: director round 6 (final)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:17:36.081Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:17:36.083Z","kind":"director","text":"Ep05-LeavingSoon: still failing after 6 rounds; the original is back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:17:36.084Z","kind":"error","text":"Failed: Director: Keep the script as it is. While the music is tense (from 34.4s), cut more often:. Couldn't pass the checks in 6 rounds, so the script is as it was. 1 problem(s) are in the episode's rounds.","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:18:56.098Z","kind":"director","text":"Ep90-Selftest: director round 1 (draft)","data":{"id":"Ep90-Selftest"}}
+{"at":"2026-12-07T19:19:00.586Z","kind":"director","text":"Ep90-Selftest: 1 problem(s), sending them back","data":{"id":"Ep90-Selftest"}}
+{"at":"2026-12-07T19:19:00.587Z","kind":"director","text":"Ep90-Selftest: director round 2 (draft)","data":{"id":"Ep90-Selftest"}}
+{"at":"2026-12-07T19:19:10.007Z","kind":"director","text":"Ep90-Selftest: the script passes; recording voices","data":{"id":"Ep90-Selftest"}}
+{"at":"2026-12-07T19:19:20.030Z","kind":"director","text":"Ep90-Selftest: every check passes after 2 round(s)","data":{"id":"Ep90-Selftest"}}
+{"at":"2026-12-07T19:19:36.595Z","kind":"info","text":"Queued: Director: Keep the script as it is. While the music is tense (from 34.4s), cut more often:","data":{"id":"Ep05-LeavingSoon"}}

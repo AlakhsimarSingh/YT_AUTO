@@ -1,0 +1,12 @@
+{
+ "kind": "rewrite",
+ "target": "script",
+ "owner": "Ep05-LeavingSoon",
+ "instruction": "Keep the script as it is, but while the music is tense, cut more often: no shot may run longer than 3 seconds inside a stretch of tension (add reaction close-ups or two-shots). Everything else already passes.",
+ "id": "mxdmamcr-b092",
+ "status": "failed",
+ "created": "2026-12-07T18:42:14.571Z",
+ "started": "2026-12-07T18:42:14.584Z",
+ "ended": "2026-12-07T18:54:13.755Z",
+ "result": "Couldn't pass the checks in 6 rounds, so the script is as it was. 1 problem(s) are in the episode's rounds."
+}

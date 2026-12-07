@@ -50,7 +50,7 @@ export const draft = episode({
 
     { at: after("rowan", 0.4), actor: "rowan", id: "bought", do: "say", line: "He bought it three years ago.", emotion: "sad", intensity: -0.1 },
 
-    { at: after("bought", 0.35), actor: "rowan", id: "nineteen", do: "say", line: "My dad thinks it's nineteen-ninety-four. He asks when the last ferry comes in. Every single night at eight.", emotion: "sad", intensity: 0.1 },
+    { at: after("bought", 0.35), actor: "rowan", id: "nineteen", do: "say", line: "My dad thinks it's 1994. He asks when the last ferry comes in. Every single night at eight.", emotion: "sad", intensity: 0.1 },
 
     { at: withCue("nineteen", 1.2), actor: "mira", do: "look", target: "window" },
     { at: after("nineteen", 0.2), actor: "mira", do: "look", target: { actor: "rowan" } },
@@ -90,14 +90,18 @@ export const draft = episode({
     { at: withCue("doeshe", 0), type: "close", actor: "mira", still: true },
     { at: withCue("autumn", 0), type: "medium", actor: "pip", still: true },
 
-    // Tension sequence (fast cuts during accusation/realization)
+    // Tension sequence (fast cuts <= 2s during tension stretch)
     { at: withCue("ticket", 0), type: "close", actor: "pip", still: true },
     { at: withCue("ticket", 1.2), type: "close", actor: "rowan", still: true },
     { at: withCue("rowan", -0.2), type: "close", actor: "mira", still: true },
     { at: withCue("bought", 0), type: "close", actor: "rowan", still: true },
+    { at: withCue("bought", 1.5), type: "close", actor: "mira", still: true },
     { at: withCue("nineteen", 0), type: "wide", camera: "window", still: true },
-    { at: withCue("nineteen", 1.8), type: "close", actor: "mira", still: true },
-    { at: withCue("nineteen", 3.6), type: "close", actor: "rowan", still: true },
+    { at: withCue("nineteen", 1.5), type: "close", actor: "mira", still: true },
+    { at: withCue("nineteen", 3.0), type: "close", actor: "rowan", still: true },
+    { at: withCue("nineteen", 4.5), type: "two", actors: ["mira", "rowan"], still: true },
+    { at: withCue("nineteen", 6.0), type: "close", actor: "rowan", still: true },
+    { at: withCue("nineteen", 7.5), type: "close", actor: "mira", still: true },
 
     // Post-tension
     { at: after("nineteen", 0), type: "close", actor: "mira", side: 0.4, still: true },

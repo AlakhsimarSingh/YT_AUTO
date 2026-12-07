@@ -4,7 +4,7 @@
  "problems": [
   {
    "where": "Ep05-LeavingSoon: tension no shot runs longer than 3s inside a stretch of tension",
-   "what": "AssertionError: expected [ …(4) ] to deeply equal []"
+   "what": "AssertionError: expected [ 'shot from 35.6s holds 3.2s of the tension at 34.4s', 'shot from 40.4s holds 3.1s of the tension at 34.4s' ] to deeply equal []"
   }
  ]
 }

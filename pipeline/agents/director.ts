@@ -256,6 +256,9 @@ export const direct = async (
       writeFileSync(file, code);
       writeFileSync(`${work}/round-${round}.ts`, code);
       writeDraftIndex();
+      // After the voices are in, a round that changes a line needs that line
+      // recorded before it's checked (only new lines are recorded).
+      if (stage === "final") voices();
       last = qa(job.id, file, stage);
       if (last.ok && stage === "draft") {
         log(`${job.id}: the script passes; recording voices`);

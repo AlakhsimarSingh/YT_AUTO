@@ -1,18 +1,14 @@
 {
- "stage": "draft",
+ "stage": "final",
  "ok": false,
  "problems": [
   {
-   "where": "Ep05-LeavingSoon nothing sinks into anything (actors, props, ground)",
-   "what": "AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west)\nframe 0 (+0): stream (east) overlaps bridge rail (east)\nframe 0 (+0): stream (east) overlaps mooring post: expected [ Array(3) ] to deeply equal []"
-  },
-  {
-   "where": "Ep05-LeavingSoon the subject is never hidden behind scenery",
-   "what": "AssertionError: subject hidden at 300 frames: expected [ 'frame 811', 'frame 812', …(6) ] to deeply equal []"
+   "where": "Ep05-LeavingSoon every line has a generated voice (run: npm run voices)",
+   "what": "AssertionError: expected [ 'rowan: My dad thinks it\\'s nineteen ninety four. He asks when the last ferry comes in. Every single night at eight.' ] to deeply equal []"
   },
   {
    "where": "Ep05-LeavingSoon: tension no shot runs longer than 3s inside a stretch of tension",
-   "what": "AssertionError: expected [ Array(1) ] to deeply equal []"
+   "what": "AssertionError: expected [ 'shot from 38.4s holds 4.2s of the tension at 26.8s' ] to deeply equal []"
   }
  ]
 }

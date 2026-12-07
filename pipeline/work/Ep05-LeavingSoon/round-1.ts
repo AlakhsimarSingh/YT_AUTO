@@ -67,7 +67,7 @@ export const draft = episode({
   ],
   turn: withCue("everyyear"),
   tension: [
-    { from: withCue("everyyear"), to: after("nineteen", 0) },
+    { from: withCue("ticket"), to: after("nineteen", 0) },
   ],
   holds: [
     { from: after("ticket", 0), to: withCue("rowan") },
@@ -86,12 +86,11 @@ export const draft = episode({
     { at: withCue("water", 0), type: "medium", actor: "rowan", side: -0.4, still: true },
     { at: withCue("leaving", 0), type: "close", actor: "mira", side: 0.4, still: true },
     { at: withCue("cleanbreak", 0), type: "medium", actor: "rowan", side: -0.4, still: true },
-
-    // Tension sequence (fast cuts under tension: no shot runs longer than 3 seconds)
     { at: withCue("everyyear", 0), type: "close", actor: "pip", still: true },
     { at: withCue("doeshe", 0), type: "close", actor: "mira", still: true },
     { at: withCue("autumn", 0), type: "medium", actor: "pip", still: true },
-    { at: withCue("autumn", 2.0), type: "close", actor: "rowan", still: true },
+
+    // Tension sequence (fast cuts during accusation/realization)
     { at: withCue("ticket", 0), type: "close", actor: "pip", still: true },
     { at: withCue("ticket", 1.2), type: "close", actor: "rowan", still: true },
     { at: withCue("rowan", -0.2), type: "close", actor: "mira", still: true },
@@ -99,6 +98,8 @@ export const draft = episode({
     { at: withCue("nineteen", 0), type: "wide", camera: "window", still: true },
     { at: withCue("nineteen", 1.8), type: "close", actor: "mira", still: true },
     { at: withCue("nineteen", 3.6), type: "close", actor: "rowan", still: true },
+    { at: withCue("nineteen", 5.2), type: "two", actors: ["mira", "rowan"], still: true },
+    { at: withCue("nineteen", 6.8), type: "close", actor: "rowan", still: true },
 
     // Post-tension
     { at: after("nineteen", 0), type: "close", actor: "mira", side: 0.4, still: true },

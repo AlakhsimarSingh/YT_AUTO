@@ -8,8 +8,8 @@ export const draft = episode({
   location: bridge,
   time: "blue",
   cast: {
-    mira: { start: [0.0, -3.0], heading: { actor: "rowan" } },
-    rowan: { start: "mooring", heading: { actor: "mira" }, carry: { item: "lantern", hand: "L" } },
+    mira: { start: "bridgeNear", heading: { actor: "rowan" } },
+    rowan: { start: "nearBank", heading: { actor: "mira" }, carry: { item: "lantern", hand: "L" } },
     pip: { start: "road" },
     abel: { start: "window" },
   },
@@ -50,7 +50,7 @@ export const draft = episode({
 
     { at: after("rowan", 0.4), actor: "rowan", id: "bought", do: "say", line: "He bought it three years ago.", emotion: "sad", intensity: -0.1 },
 
-    { at: after("bought", 0.35), actor: "rowan", id: "nineteen", do: "say", line: "My dad thinks it's nineteen-ninety-four. He asks when the last ferry comes in. Every single night at eight.", emotion: "sad", intensity: 0.1 },
+    { at: after("bought", 0.35), actor: "rowan", id: "nineteen", do: "say", line: "My dad thinks it's nineteen ninety four. He asks when the last ferry comes in. Every single night at eight.", emotion: "sad", intensity: 0.1 },
 
     { at: withCue("nineteen", 1.2), actor: "mira", do: "look", target: "window" },
     { at: after("nineteen", 0.2), actor: "mira", do: "look", target: { actor: "rowan" } },
@@ -86,24 +86,25 @@ export const draft = episode({
     { at: withCue("water", 0), type: "medium", actor: "rowan", side: -0.4, still: true },
     { at: withCue("leaving", 0), type: "close", actor: "mira", side: 0.4, still: true },
     { at: withCue("cleanbreak", 0), type: "medium", actor: "rowan", side: -0.4, still: true },
-    { at: withCue("everyyear", 0), type: "close", actor: "pip", side: 0.3, still: true },
-    { at: withCue("doeshe", 0), type: "close", actor: "mira", side: -0.4, still: true },
-    { at: withCue("autumn", 0), type: "medium", actor: "pip", side: 0.3, still: true },
+    { at: withCue("everyyear", 0), type: "close", actor: "pip", still: true },
+    { at: withCue("doeshe", 0), type: "close", actor: "mira", still: true },
+    { at: withCue("autumn", 0), type: "medium", actor: "pip", still: true },
 
-    // Tension sequence (cuts <= 3s)
-    { at: withCue("ticket", 0), type: "close", actor: "pip", side: 0.3, still: true },
-    { at: withCue("ticket", 1.8), type: "close", actor: "rowan", side: -0.4, still: true },
-    { at: withCue("rowan", -0.2), type: "close", actor: "mira", side: 0.4, still: true },
-    { at: withCue("bought", 0), type: "medium", actor: "rowan", side: -0.4, still: true },
-    { at: withCue("bought", 2.0), type: "close", actor: "mira", side: 0.4, still: true },
-    { at: withCue("nineteen", 0), type: "close", actor: "rowan", side: -0.4, still: true },
-    { at: withCue("nineteen", 2.2), type: "wide", camera: "window", still: true },
-    { at: withCue("nineteen", 4.4), type: "close", actor: "rowan", side: -0.4, still: true },
+    // Tension sequence (fast cuts under 3s during accusation/realization)
+    { at: withCue("ticket", 0), type: "close", actor: "pip", still: true },
+    { at: withCue("ticket", 1.2), type: "close", actor: "rowan", still: true },
+    { at: withCue("rowan", -0.2), type: "close", actor: "mira", still: true },
+    { at: withCue("bought", 0), type: "close", actor: "rowan", still: true },
+    { at: withCue("bought", 1.2), type: "close", actor: "mira", still: true },
+    { at: withCue("nineteen", 0), type: "wide", camera: "window", still: true },
+    { at: withCue("nineteen", 1.5), type: "close", actor: "mira", still: true },
+    { at: withCue("nineteen", 3.0), type: "close", actor: "rowan", still: true },
+    { at: withCue("nineteen", 4.5), type: "two", actors: ["mira", "rowan"], still: true },
 
     // Post-tension
     { at: after("nineteen", 0), type: "close", actor: "mira", side: 0.4, still: true },
-    { at: withCue("whytell", 0), type: "close", actor: "mira", side: 0.4, still: true },
-    { at: withCue("justmylife", 0), type: "medium", actor: "rowan", side: -0.4, push: 0.1 },
+    { at: withCue("whytell", 0), type: "two", actors: ["mira", "rowan"], still: true },
+    { at: withCue("justmylife", 0), type: "close", actor: "rowan", push: 0.1 },
     { at: withCue("justmylife", 2.5), type: "close", actor: "mira", side: 0.4, still: true },
     { at: withCue("howlong", -0.2), type: "close", actor: "mira", side: 0.4, still: true },
     { at: after("howlong", 0.2), type: "wide", camera: "window", still: true },

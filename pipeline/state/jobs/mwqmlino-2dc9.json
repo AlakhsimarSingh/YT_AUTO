@@ -1,0 +1,10 @@
+{
+ "kind": "direct",
+ "owner": "Ep05-LeavingSoon",
+ "id": "mwqmlino-2dc9",
+ "status": "failed",
+ "created": "2026-11-21T16:32:00.948Z",
+ "started": "2026-11-21T16:32:00.951Z",
+ "ended": "2026-11-22T08:32:18.084Z",
+ "result": "Couldn't pass the checks in 6 rounds: AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west) · Error: STACK_TRACE_ERROR"
+}

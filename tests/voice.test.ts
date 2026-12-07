@@ -50,6 +50,14 @@ describe("scripted pauses are cut between words, never inside one", () => {
 });
 
 describe("the word check", () => {
+  it("a year said aloud is the year written in digits (Ep05: 'nineteen-ninety-four' heard as '1994')", () => {
+    expect(wordErrors("My dad thinks it's nineteen-ninety-four.", "My dad thinks it's 1994.")).toBe(0);
+    expect(wordErrors("It was nineteen oh seven.", "It was 1907.")).toBe(0);
+    expect(wordErrors("Back in twenty twenty-six.", "Back in 2026.")).toBe(0);
+    expect(wordErrors("Two thousand and four.", "2004.")).toBeLessThanOrEqual(1);
+    expect(wordErrors("Three thousand pounds.", "3000 pounds.")).toBe(0);
+  });
+
   it("doesn't count spelling as a mistake: 'any more' and 'anymore'", () => {
     expect(wordErrors("She's not here any more.", "She's not here anymore.")).toBe(0);
     expect(wordErrors("Everyone's talking about you.", "Every one's talking about you.")).toBe(0);

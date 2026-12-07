@@ -9,6 +9,12 @@ const numberWords = (n: number): string => {
   if (n < 20) return ONES[n];
   if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ` ${ONES[n % 10]}` : "");
   if (n < 1000) return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` ${numberWords(n % 100)}` : ""}`;
+  // Years are said in pairs: 1994 "nineteen ninety-four", 1907 "nineteen oh seven", 2026 "twenty twenty-six".
+  if ((n >= 1100 && n < 2000) || (n >= 2010 && n < 2100)) {
+    const lo = n % 100;
+    return `${numberWords(Math.floor(n / 100))} ${lo === 0 ? "hundred" : lo < 10 ? `oh ${ONES[lo]}` : numberWords(lo)}`;
+  }
+  if (n < 1_000_000) return `${numberWords(Math.floor(n / 1000))} thousand${n % 1000 ? ` ${numberWords(n % 1000)}` : ""}`;
   return String(n);
 };
 

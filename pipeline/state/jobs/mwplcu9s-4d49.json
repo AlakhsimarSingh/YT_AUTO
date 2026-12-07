@@ -1,0 +1,12 @@
+{
+ "kind": "rewrite",
+ "target": "screenplay",
+ "owner": "Ep02-Notes",
+ "instruction": "Test request: make the opening line warmer.",
+ "id": "mwplcu9s-4d49",
+ "status": "failed",
+ "created": "2026-11-20T23:09:30.304Z",
+ "started": "2026-11-20T23:09:30.307Z",
+ "ended": "2026-11-20T23:09:31.675Z",
+ "result": "No AI key yet: add LLM_API_KEY to pipeline/.env (see pipeline/.env.example)"
+}
