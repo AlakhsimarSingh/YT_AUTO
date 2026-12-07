@@ -55,6 +55,9 @@ const LONG = new Set(["render", "direct", "rewrite", "redirect", "season"]);
 const step = () => {
   const minutes = Number(flag("minutes", "300"));
   const end = Date.now() + minutes * 60_000;
+  // A job left "running" was cut off (a run that hit GitHub's limit, or the
+  // laptop handing over): it gets another go.
+  for (const j of listJobs()) if (j.status === "running") writeFileSync(`pipeline/state/jobs/${j.id}.json`, JSON.stringify({ ...j, status: "queued" }, null, 1));
   for (;;) {
     if (getControl().paused) return console.log("Paused.");
     let job = listJobs().find((j) => j.status === "queued");

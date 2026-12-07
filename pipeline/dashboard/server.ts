@@ -158,12 +158,19 @@ const server = createServer(async (req, res) => {
   }
 });
 
-// The Producer starts the next step whenever the queue goes quiet, and
-// checks again every five minutes (after a quota wait, a new day, a change).
-onIdle(tick);
-setInterval(() => pump(), 5 * 60_000);
-resumeQueue();
+// GitHub's hourly studio is the one that makes episodes (docs/STUDIO.md), so
+// by default the laptop dashboard only shows and edits. With
+// WILLOWMERE_PRODUCER=laptop (npm run dashboard:laptop) the laptop makes them
+// instead: the Producer starts the next step whenever the queue goes quiet,
+// and checks again every five minutes. Never run both at once.
+const LAPTOP = process.env.WILLOWMERE_PRODUCER === "laptop" || process.argv.includes("--laptop");
+if (LAPTOP) {
+  onIdle(tick);
+  setInterval(() => pump(), 5 * 60_000);
+  resumeQueue();
+} else process.env.WILLOWMERE_STUDIO = "1"; // queue jobs, don't run them here
 server.listen(PORT, HOST, () => {
   console.log(`Willowmere dashboard: http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}${TOKEN ? "  (key required)" : ""}`);
+  console.log(LAPTOP ? "Making episodes here, on the laptop (GitHub's studio must be off)." : "Viewing only: GitHub's hourly studio makes the episodes. (npm run dashboard:laptop to make them here instead.)");
   if (HOST !== "127.0.0.1" && !TOKEN) console.log("! Listening beyond this machine without DASHBOARD_TOKEN: only do this on a private network (Tailscale).");
 });

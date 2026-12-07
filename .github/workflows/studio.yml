@@ -1,5 +1,5 @@
 # The Willowmere studio, on GitHub (see pipeline/studio.ts and docs/STUDIO.md).
-# Every hour, and whenever the dashboard on your phone asks for something:
+# On its own every hour (and whenever the dashboard on your phone asks for something):
 # do what was asked, make the next episode steps (writing, directing,
 # voices, render) until the time or the free AI quota runs out, save
 # everything back to the repo, and publish the dashboard to GitHub Pages.
@@ -31,11 +31,23 @@ permissions:
   id-token: write
 
 jobs:
+  # The schedule starts on its own as soon as the AI key is there (no switch,
+  # no first run by hand). Without the key, a run just says so and stops.
+  ready:
+    runs-on: ubuntu-24.04
+    outputs:
+      ok: ${{ steps.key.outputs.ok }}
+    steps:
+      - id: key
+        env:
+          KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Add the LLM_API_KEY secret (docs/STUDIO.md) and the studio starts on the next hour."; fi
+
   studio:
-    # Off until you switch it on (Settings -> Secrets and variables -> Actions
-    # -> Variables: STUDIO_ON = true), so the laptop and GitHub never both make
-    # episodes. Starting it by hand (Run workflow) always works.
-    if: ${{ vars.STUDIO_ON == 'true' || github.event_name == 'workflow_dispatch' }}
+    needs: ready
+    if: ${{ needs.ready.outputs.ok == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     environment:
@@ -127,12 +139,16 @@ jobs:
         if: ${{ always() }}
         run: npx tsx pipeline/studio.ts snapshot _site
 
+      # Until Pages is switched on (Settings -> Pages -> Source: GitHub Actions)
+      # the site can't go up, but the episodes are still made and saved.
       - uses: actions/configure-pages@v5
         if: ${{ always() }}
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         if: ${{ always() }}
         with:
           path: _site
       - id: pages
         if: ${{ always() }}
+        continue-on-error: true
         uses: actions/deploy-pages@v4

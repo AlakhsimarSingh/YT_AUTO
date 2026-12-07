@@ -97,3 +97,10 @@
 {"at":"2026-12-07T19:19:10.007Z","kind":"director","text":"Ep90-Selftest: the script passes; recording voices","data":{"id":"Ep90-Selftest"}}
 {"at":"2026-12-07T19:19:20.030Z","kind":"director","text":"Ep90-Selftest: every check passes after 2 round(s)","data":{"id":"Ep90-Selftest"}}
 {"at":"2026-12-07T19:19:36.595Z","kind":"info","text":"Queued: Director: Keep the script as it is. While the music is tense (from 34.4s), cut more often:","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:19:37.765Z","kind":"director","text":"Ep05-LeavingSoon: director round 1 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:22:32.920Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:22:32.921Z","kind":"director","text":"Ep05-LeavingSoon: director round 2 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:25:15.073Z","kind":"director","text":"Ep05-LeavingSoon: 1 problem(s), sending them back","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:25:15.074Z","kind":"director","text":"Ep05-LeavingSoon: director round 3 (draft)","data":{"id":"Ep05-LeavingSoon"}}
+{"at":"2026-12-07T19:25:15.115Z","kind":"wait","text":"Waiting 12.6 h: smart: daily budget of 18 used; waiting for the reset at midnight Pacific"}
+{"at":"2026-12-07T20:43:50.923Z","kind":"info","text":"The studio moved to GitHub: it runs every hour on its own"}

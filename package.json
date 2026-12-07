@@ -30,7 +30,8 @@
     "pipeline": "tsx pipeline/cli.ts",
     "pipeline:bench": "tsx pipeline/bench.ts",
     "oracle:create": "tsx deploy/oracle/create-instance.ts",
-    "dashboard": "tsx pipeline/dashboard/server.ts"
+    "dashboard": "tsx pipeline/dashboard/server.ts",
+    "dashboard:laptop": "tsx pipeline/dashboard/server.ts --laptop"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

@@ -4,25 +4,26 @@ The whole pipeline, with the laptop off. GitHub runs it for free (the repo is pu
 
 | What | Where |
 |---|---|
-| Making episodes: writing, directing, voices, render | `.github/workflows/studio.yml`, every hour and whenever you ask for something. Each run works for up to ~5 hours, then saves everything back to the repo. A step that has to wait for the free AI quota goes back in the queue, and the next run carries on |
+| Making episodes: writing, directing, voices, render | `.github/workflows/studio.yml`, on its own every hour (and whenever you ask for something from the phone). Each run works for up to ~5 hours, then saves everything back to the repo. A step that has to wait for the free AI quota goes back in the queue, and the next run carries on |
 | The dashboard | GitHub Pages: `https://alakhsimarsingh.github.io/YT_AUTO/`. The same app as on the laptop, reading the studio's last snapshot. It checks for a newer one every 30 seconds |
 | Your changes from the phone (approve, pause, ask an agent, edit, teach a note) | Each one starts the studio job with your request. It's done there; the page shows it a few minutes later |
 | Finished videos | The repo's **studio** release (a pre-release, not a post). The site shows the newest 20 |
 
 Everything is public, like the repo: anyone with the link can watch the dashboard and the videos, but only you can change anything.
 
-## Set it up (once, about 10 minutes)
+## Set it up (once, about 5 minutes)
 
-1. **The AI key.** Repo → **Settings → Secrets and variables → Actions → New repository secret**. Name `LLM_API_KEY`, value: your Google AI Studio key (the one in `pipeline/.env`).
-2. **The website.** Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. **Switch it on.** Same page, **Variables** tab → **New repository variable**: name `STUDIO_ON`, value `true`. (Until then the hourly runs do nothing, so the laptop and GitHub never both make episodes. Set it to `false` to hand back to the laptop.)
-4. **First run.** Repo → **Actions → Studio → Run workflow**. The first run installs the voice tools and models (~15 minutes; later runs reuse them), then starts working.
-5. **Your phone.** Open the site, then **Share → Add to Home Screen**. To change things from it: github.com → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**: repository access **Only select repositories → YT_AUTO**, permissions **Actions: Read and write**, nothing else. Paste it in the app's **Settings → GitHub key**. It stays on that phone. That key can start the studio's job and nothing more.
-6. **The videos made on the laptop** (optional). Repo → **Releases → Draft a new release**, tag `studio`, tick **Set as a pre-release**, attach the `.mp4` files from `out/`, publish. Skip this and the studio re-renders them itself.
+After this you never start anything by hand: the studio runs on its own at :17 past every hour.
 
-## One studio at a time
+1. **The AI key.** Repo → **Settings → Secrets and variables → Actions → New repository secret**. Name `LLM_API_KEY`, value: your Google AI Studio key (the one in `pipeline/.env`). The next hourly run starts working (the first one also installs the voice tools, ~15 minutes; later runs reuse them).
+2. **The website.** Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**. Until then episodes are still made and saved; only the site isn't published.
+3. **Your phone** (only if you want to change things from it; watching needs nothing). Open the site, then **Share → Add to Home Screen**. For approve / pause / edit: github.com → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**: repository access **Only select repositories → YT_AUTO**, permissions **Actions: Read and write**, nothing else. Paste it in the app's **Settings → GitHub key**. It stays on that phone, and it can start the studio's job and nothing more.
 
-The studio saves its work into the repo after every run. If you also run the dashboard on the laptop, `git pull` first and stop the GitHub studio while you do (Settings → Pause, or disable the workflow), so the two don't make the same episode twice.
+To stop it: **Pause** in the app, or repo → **Actions → Studio → ⋯ → Disable workflow**.
+
+## The laptop
+
+GitHub is the one that makes episodes. `npm run dashboard` on the laptop only shows and edits (after a `git pull`); it doesn't make anything. To make episodes on the laptop instead, disable the workflow first, then `npm run dashboard:laptop`; never both at once, or they make the same episode twice.
 
 ## Under the hood
 

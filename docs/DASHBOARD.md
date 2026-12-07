@@ -3,7 +3,8 @@
 One app for your phone and your computer: what the pipeline is doing, every episode (watch it, approve or reject it), the posting schedule, the free model budget, and the switches. It updates live, the moment the pipeline does.
 
 ```
-npm run dashboard        # http://localhost:4173
+npm run dashboard          # http://localhost:4173 (view and edit; GitHub makes the episodes)
+npm run dashboard:laptop   # make episodes on this laptop instead (disable the GitHub workflow first)
 ```
 
 | Tab | What's there |

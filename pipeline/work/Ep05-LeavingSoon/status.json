@@ -2,13 +2,8 @@
  "id": "Ep05-LeavingSoon",
  "title": "Leaving Soon",
  "part": 5,
- "stage": "failed",
- "round": 6,
- "problems": [
-  {
-   "where": "Ep05-LeavingSoon every line has a generated voice (run: npm run voices)",
-   "what": "AssertionError: expected [ 'rowan: My dad thinks it\\'s 1994. He asks when the last ferry comes in. Every single night at eight.' ] to deeply equal []"
-  }
- ],
- "at": "2026-12-07T19:17:36.083Z"
+ "stage": "directing",
+ "round": 3,
+ "problems": [],
+ "at": "2026-12-07T19:25:15.074Z"
 }

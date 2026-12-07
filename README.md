@@ -19,7 +19,9 @@ Willowmere is the village. Each season is one of its tales, adapted from a publi
 npm ci && npm run setup   # dependencies, voices toolchain
 npm run audio             # music and sound (generated, not kept in git)
 npm test                  # every check
-npm run dashboard         # the studio, at http://localhost:4173
+npm run dashboard         # the dashboard, at http://localhost:4173
 ```
+
+Episodes are made by GitHub on its own every hour: see `docs/STUDIO.md`.
 
 See `docs/REPRODUCING.md` to build any episode from scratch, and `docs/PIPELINE.md` for how episodes are made automatically.
