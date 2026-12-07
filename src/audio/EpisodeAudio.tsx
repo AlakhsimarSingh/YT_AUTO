@@ -59,7 +59,7 @@ export const EpisodeAudio: React.FC<{ e: EpisodeCompiled }> = ({ e }) => {
       {perScene.map(({ c, offset }, i) => (
         <Sequence key={`a${i}`} from={offset} durationInFrames={c.frames} layout="none">
           <Html5Audio
-            src={staticFile(ambienceFor(c.episode.time ?? "golden", c.episode.ambience))}
+            src={staticFile(ambienceFor(c.episode.time ?? "golden", c.episode.ambience, c.episode.location.ambience))}
             loop
             volume={(f) => MIX.ambience * interpolate(f, [0, 10, c.frames - 10, c.frames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * fadeOut(f + offset)}
           />

@@ -52,6 +52,28 @@ export type ShotContext = {
 const FOV = 36;
 
 export const headHeight = (look: CharacterLook) => 0.76 * look.build.height + 0.25 * look.build.head;
+
+// How much of the frame's width a head covers, seen from `pos` looking at
+// `look` (0..1). Our heads are big: in a vertical frame a near head can fill
+// half the picture, which reads as a black blob, not a shoulder.
+export const HEAD_WIDTH = 0.27 * 1.15; // radius, hair included, at head scale 1
+export const headCoverage = (pos: Vec3, look: Vec3, head: Vec3, radius: number, fov: number, aspect: number) => {
+  const f = [look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]];
+  const fl = Math.hypot(f[0], f[1], f[2]) || 1;
+  const fw = [f[0] / fl, f[1] / fl, f[2] / fl];
+  const rl = Math.hypot(fw[2], fw[0]) || 1;
+  const right = [-fw[2] / rl, 0, fw[0] / rl];
+  const v = [head[0] - pos[0], head[1] - pos[1], head[2] - pos[2]];
+  const depth = v[0] * fw[0] + v[1] * fw[1] + v[2] * fw[2];
+  if (depth <= 0.05) return 0;
+  const lat = v[0] * right[0] + v[2] * right[2];
+  const halfW = depth * Math.tan(((fov * Math.PI) / 180) / 2) * aspect;
+  const lo = Math.max(-halfW, lat - radius);
+  const hi = Math.min(halfW, lat + radius);
+  return Math.max(0, hi - lo) / (2 * halfW);
+};
+// An over-the-shoulder's near head: enough to say whose shoulder, never the picture.
+export const OTS_MAX_COVERAGE = 0.3;
 export const obstacleHeight = (o: Obstacle) => o.height ?? (o.kind === "box" ? 3.5 : 1.5);
 
 // Is the camera somewhere solid, or is the subject hidden behind something?
@@ -331,9 +353,18 @@ export const cameraFor = (shot: Shot<string, CastId>, c: ShotContext): CameraFra
           focus: [T.x, T.head, T.z],
         };
       };
-      const options: [number, number][] = [];
-      for (const back of [1.6, 1.15, 0.8]) for (const side of [0.55, -0.55, 0.35, -0.35]) options.push([side, back]);
-      return out(frame(firstClear(options, frame, c, extrasAt), c.f), 1.0);
+      const all: [number, number][] = [];
+      for (const back of [1.6, 2.1, 1.15, 0.8]) for (const side of [0.55, -0.55, 0.75, -0.75, 0.95, -0.95, 0.35, -0.35]) all.push([side, back]);
+      // Only framings where the near head is a shoulder at the edge, not half the frame.
+      const settle = Math.min(c.f1 - 1, c.f0 + Math.round(c.fps / 2));
+      const O = c.actors.get(shot.over)!;
+      const covers = (o: [number, number]) => {
+        const fr = frame(o, settle);
+        const at = actorAt(shot.over, settle);
+        return headCoverage(fr.pos, fr.look, [at.x, at.head - 0.1, at.z], HEAD_WIDTH * O.look.build.head, FOV, c.aspect);
+      };
+      const good = all.filter((o) => covers(o) <= OTS_MAX_COVERAGE);
+      return out(frame(firstClear(good.length ? good : all, frame, c, extrasAt), c.f), 1.0);
     }
   }
 };

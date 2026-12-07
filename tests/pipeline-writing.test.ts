@@ -102,3 +102,11 @@ describe("books", () => {
     expect(parts.join("\n\n")).toBe(text);
   });
 });
+
+describe("a missing set or person means build it, not failure", () => {
+  it("lint lists what's missing separately", () => {
+    const r = lintScreenplay(withSets(ep03, "square, the moon").replace("**MIRA** *(gently)*:", "**MRS PATEL** *(gently)*:"));
+    expect(r.missing).toEqual(['the set "the moon"', '"MRS PATEL" (a person, or a voice)']);
+    expect(r.problems.length).toBe(2);
+  });
+});

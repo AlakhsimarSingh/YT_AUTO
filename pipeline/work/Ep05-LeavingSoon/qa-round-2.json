@@ -1,0 +1,22 @@
+{
+ "stage": "draft",
+ "ok": false,
+ "problems": [
+  {
+   "where": "Ep05-LeavingSoon nothing sinks into anything (actors, props, ground)",
+   "what": "AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west)\nframe 0 (+0): stream (east) overlaps bridge rail (east)\nframe 0 (+0): stream (east) overlaps mooring post: expected [ Array(3) ] to deeply equal []"
+  },
+  {
+   "where": "Ep05-LeavingSoon the camera is never inside a prop, an actor or the ground",
+   "what": "Error: STACK_TRACE_ERROR"
+  },
+  {
+   "where": "Ep05-LeavingSoon no shot holds longer than 9 seconds",
+   "what": "AssertionError: expected [ 'close from 27.0s, 9.2s long' ] to deeply equal []"
+  },
+  {
+   "where": "Ep05-LeavingSoon: tension no shot runs longer than 3s inside a stretch of tension",
+   "what": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  }
+ ]
+}

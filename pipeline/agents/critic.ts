@@ -12,7 +12,10 @@ import type { Llm } from "../llm";
 import { notesSection } from "../memory";
 import { episodeTable } from "../plan";
 
-export type Critique = { ok: boolean; problems: string[]; needsBuilding: string[] };
+// missing: sets or people the screenplay uses that don't exist yet. If the
+// Writer can't write around them, the episode waits for them to be built
+// (it isn't a failure: a person builds them, then the pipeline carries on).
+export type Critique = { ok: boolean; problems: string[]; needsBuilding: string[]; missing?: string[] };
 
 const field = (doc: string, name: string) => {
   const m = doc.match(new RegExp(`\\*\\*${name}[^*]*:\\*\\*\\s*(.+)`, "i"));
@@ -38,14 +41,15 @@ export const dialogueLines = (doc: string) =>
 
 export const lintScreenplay = (doc: string): Critique => {
   const problems: string[] = [];
+  const missing: string[] = [];
   for (const f of ["Situation", "Turn", "Line that lands", "Arc beat", "Cliffhanger", "Sets"]) if (!field(doc, f)) problems.push(`The header has no **${f}:** line.`);
   const sets = listOf(field(doc, "Sets"));
-  for (const s of sets) if (!LOCATION_IDS.includes(s.toLowerCase())) problems.push(`"${s}" isn't a set we have. Sets: ${LOCATION_IDS.join(", ")}. Move the scene to one of them, or put what's missing on a **Needs building:** line.`);
+  for (const s of sets) if (!LOCATION_IDS.includes(s.toLowerCase())) missing.push(`the set "${s}"`), problems.push(`"${s}" isn't a set we have. Sets: ${LOCATION_IDS.join(", ")}. Move the scene to one of them, or put what's missing on a **Needs building:** line.`);
   if (!/^\*\*(EXT|INT)\./m.test(doc)) problems.push("No scene heading (like **EXT. VILLAGE SQUARE: GOLDEN HOUR**).");
   const lines = dialogueLines(doc);
   if (lines.length < 8) problems.push(`Only ${lines.length} lines of dialogue were found. Write each as **NAME**: words (or **NAME** *(direction)*: words).`);
   const unknown = [...new Set(lines.map((l) => l.speaker).filter((s) => !speakerId(s)))];
-  for (const u of unknown) problems.push(`"${u}" speaks, but there's nobody by that name. The cast: ${Object.keys(CAST_NOTES).join(", ")}${OFFSCREEN.length ? `; heard on a phone only: ${OFFSCREEN.join(", ")}` : ""}. Give the line to someone who exists, or put the new person on a **Needs building:** line.`);
+  for (const u of unknown) missing.push(`"${u}" (a person, or a voice)`), problems.push(`"${u}" speaks, but there's nobody by that name. The cast: ${Object.keys(CAST_NOTES).join(", ")}${OFFSCREEN.length ? `; heard on a phone only: ${OFFSCREEN.join(", ")}` : ""}. Give the line to someone who exists, or put the new person on a **Needs building:** line.`);
   for (const l of lines) {
     const w = l.text.split(/\s+/).length;
     if (w > 28) problems.push(`${l.speaker}'s line "${l.text.slice(0, 60)}..." is ${w} words. Split it: one thought per line.`);
@@ -53,7 +57,7 @@ export const lintScreenplay = (doc: string): Critique => {
   const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
   if (lines.length >= 8 && (words < 70 || words > 260)) problems.push(`${words} words of dialogue: an episode of about a minute needs roughly 110 to 200.`);
   const nb = field(doc, "Needs building");
-  return { ok: problems.length === 0, problems, needsBuilding: nothing(nb) ? [] : listOf(nb) };
+  return { ok: problems.length === 0, problems, needsBuilding: nothing(nb) ? [] : listOf(nb), missing };
 };
 
 // --- season plans ------------------------------------------------------------------------------------

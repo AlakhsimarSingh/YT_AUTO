@@ -128,7 +128,7 @@ export type Mood = "light" | "tension" | "tender" | "none";
 // whoosh: into a reveal · impact: a low hit as it lands · sting: the cliffhanger
 // chord · heartbeat: under a confrontation (8 s).
 export type Sfx = "thunk" | "buzz" | "whistle" | "bus" | "whoosh" | "impact" | "sting" | "heartbeat";
-export type Ambience = "village" | "evening" | "rain" | "cityRain";
+export type Ambience = "village" | "evening" | "rain" | "cityRain" | "clocks" | "stream";
 
 
 // --- multi-scene episodes ----------------------------------------------------

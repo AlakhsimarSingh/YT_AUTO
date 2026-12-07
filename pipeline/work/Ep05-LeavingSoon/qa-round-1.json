@@ -1,0 +1,10 @@
+{
+ "stage": "draft",
+ "ok": false,
+ "problems": [
+  {
+   "where": "Ep05-LeavingSoon: tension no shot runs longer than 3s inside a stretch of tension",
+   "what": "AssertionError: expected [ …(4) ] to deeply equal []"
+  }
+ ]
+}

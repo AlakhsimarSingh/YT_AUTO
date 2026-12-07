@@ -41,6 +41,8 @@ const REFERENCE_TEXT: Record<VoiceId, string> = {
   pip: "I can run it over for you! Two minutes, tops. I know a shortcut through Mrs Hale's garden.",
   hollins: "Lovely to meet you. Honestly, no pressure at all. Take your time, have a think, and call me whenever you're ready.",
   gran: "Oh, it's only me, love. The kettle's on and the garden's a mess. Ring me back when you've a minute.",
+  abel: "Is that the ferry? I should be down there. The water's high tonight. Rowan? Is that you, son?",
+  mum: "Hi, honey. No, it's fine, I'm just surprised you called. Is everything okay over there? You sound tired.",
 };
 
 const trimRange = (s: Float32Array, sr: number) => {
@@ -80,6 +82,18 @@ const envelope = (s: Float32Array, sr: number) => {
   });
 };
 
+// Play a clip at `rate` of its speed (linear interpolation): 0.88 is deeper
+// and a little slower, like the same voice forty years on.
+const resample = (s: Float32Array, rate: number) => {
+  const out = new Float32Array(Math.floor(s.length / rate));
+  for (let i = 0; i < out.length; i++) {
+    const x = i * rate;
+    const j = Math.floor(x);
+    out[i] = s[j] + ((s[j + 1] ?? s[j]) - s[j]) * (x - j);
+  }
+  return out;
+};
+
 let kokoro: KokoroTTS | null = null;
 const kokoroSay = async (actor: VoiceId, text: string) => {
   kokoro ??= await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
@@ -95,7 +109,8 @@ const ensureReferences = async (actors: Set<VoiceId>) => {
     const path = `${REF_DIR}/${actor}-${casting[actor].voice}.wav`;
     if (existsSync(path)) continue;
     const { samples, sr } = await kokoroSay(actor, REFERENCE_TEXT[actor]);
-    writeWav(path, [normalize(trimSilence(samples, sr))], sr);
+    const pitch = casting[actor].pitch ?? 1;
+    writeWav(path, [normalize(trimSilence(pitch === 1 ? samples : resample(samples, pitch), sr))], sr);
     console.log(`  reference recorded: ${path}`);
   }
 };

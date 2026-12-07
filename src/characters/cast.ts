@@ -159,5 +159,25 @@ export const hollins: CharacterLook = {
   ],
 };
 
-export const cast = { mira, tobin, june, rowan, pip, mayor, hollins };
+// Rowan's father, the old ferryman. Dementia has taken the last few years
+// but not the river: he still watches the water from the upstairs window.
+// Dressed by his son: a cardigan buttoned one hole off, a clean shirt, a flat
+// cap he won't go without, slippers. Rowan's colouring, gone white.
+export const abel: CharacterLook = {
+  name: "Abel Marsh",
+  build: { height: 1.06, width: 0.95, head: 0.97, hunch: 0.2 },
+  skin: "#e9c0a0",
+  blush: "#ef9a8c",
+  face: { stubble: "#d8d4cc", brows: "bushy", browColor: "#e6e2da", nose: "round" },
+  hair: { style: "ring", color: "#e6e2da" },
+  top: "#8b9476",
+  topStyle: "knit",
+  collar: "#efe9dc",
+  bottom: { type: "trousers", color: "#5a5048" },
+  boots: { color: "#7a5a44" },
+  hat: { type: "cap", color: "#5e6a72", band: "#4a545c", size: 0.9 },
+  glasses: "#8a7a64",
+};
+
+export const cast = { mira, tobin, june, rowan, pip, mayor, hollins, abel };
 export type CastId = keyof typeof cast;

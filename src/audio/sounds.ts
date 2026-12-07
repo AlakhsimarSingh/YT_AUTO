@@ -8,9 +8,13 @@ export const AMBIENCE = "audio/ambience-village.wav";
 export const AMBIENCE_EVENING = "audio/ambience-evening.wav";
 export const AMBIENCE_RAIN = "audio/ambience-rain.wav";
 export const AMBIENCE_CITY_RAIN = "audio/ambience-city-rain.wav"; // rain on a window, a city humming far below
-export const ambienceFile = { village: AMBIENCE, evening: AMBIENCE_EVENING, rain: AMBIENCE_RAIN, cityRain: AMBIENCE_CITY_RAIN } as const;
-export const ambienceFor = (time: TimeOfDay, override?: Ambience) =>
-  ambienceFile[override ?? (time === "rain" ? "rain" : time === "golden" || time === "dawn" ? "village" : "evening")];
+export const AMBIENCE_CLOCKS = "audio/ambience-clocks.wav"; // Tobin's workshop: every clock at its own beat
+export const AMBIENCE_STREAM = "audio/ambience-stream.wav"; // the mill stream under the willow bridge
+export const ambienceFile = { village: AMBIENCE, evening: AMBIENCE_EVENING, rain: AMBIENCE_RAIN, cityRain: AMBIENCE_CITY_RAIN, clocks: AMBIENCE_CLOCKS, stream: AMBIENCE_STREAM } as const;
+// The episode's choice, else the place's own sound (a set full of clocks
+// ticks whatever the hour), else the time of day's.
+export const ambienceFor = (time: TimeOfDay, override?: Ambience, place?: Ambience) =>
+  ambienceFile[override ?? (time === "rain" && place !== "clocks" ? "rain" : place ?? (time === "golden" || time === "dawn" ? "village" : "evening"))];
 // What people walk on; each location says which (Location.floor), and its
 // footsteps are made for it (scripts/footsteps.ts).
 export type Floor = "cobbles" | "path" | "wood" | "carpet";

@@ -1,0 +1,18 @@
+{
+ "stage": "draft",
+ "ok": false,
+ "problems": [
+  {
+   "where": "Ep05-LeavingSoon nothing sinks into anything (actors, props, ground)",
+   "what": "AssertionError: frame 0 (+0): stream (west) overlaps bridge rail (west)\nframe 0 (+0): stream (east) overlaps bridge rail (east)\nframe 0 (+0): stream (east) overlaps mooring post\nframe 0 (+2084): mira is 0.05 inside stream (east)\nframe 0 (+2084): mira is 0.12 inside bridge rail (east): expected [ Array(5) ] to deeply equal []"
+  },
+  {
+   "where": "Ep05-LeavingSoon the camera is never inside a prop, an actor or the ground",
+   "what": "Error: STACK_TRACE_ERROR"
+  },
+  {
+   "where": "Ep05-LeavingSoon the subject is never hidden behind scenery",
+   "what": "AssertionError: subject hidden at 168 frames: expected [ 'frame 1365', 'frame 1366', …(6) ] to deeply equal []"
+  }
+ ]
+}

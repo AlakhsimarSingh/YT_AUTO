@@ -205,6 +205,15 @@ export const writeScreenplay = async (p: PlannedEpisode, llm: Pick<Llm, "chat" |
       setActivity({ state: "idle", what: `Screenplay ready: ${p.id}` });
       return { ok: true, blocked: [], problems: [], rounds: round };
     }
+    // Still using a set or person we don't have, and nothing else wrong:
+    // that's not a failure, it's something to build. Wait for it.
+    if (round > MAX_REVISIONS + 1 && lint.missing?.length && lint.problems.length === lint.missing.length) {
+      const needs = [...new Set([...lint.needsBuilding, ...lint.missing])];
+      setStatus(p, "blocked", needs.map((n) => `Needs building: ${n}`));
+      logEvent("info", `${p.id} is written, but it needs building first: ${needs.join("; ")}. Ask Claude Code to build it, or edit the screenplay so it isn't needed.`, { id: p.id });
+      setActivity({ state: "idle", what: `${p.id} needs building first` });
+      return { ok: true, blocked: needs, problems: [], rounds: round };
+    }
     if (round > MAX_REVISIONS + 1) {
       setStatus(p, "failed", problems);
       logEvent("error", `The Writer couldn't get ${p.id} past the Critic: ${problems.slice(0, 2).join(" · ")}`, { id: p.id });

@@ -4,50 +4,46 @@
 
 - **Situation:** Rowan on the bridge: "I'm off after the festival"
 - **Turn (by the middle):** Pip: "He says that every year." His dad, at the window
-- **Line that lands:** *"I've been gone for years."*
+- **Line that lands:** *"Because if I stop saying it... then this is just my life."*
 - **Arc beat:** Rowan isn't free
-- **Cliffhanger:** Are you selling that cottage to leave... or to run?
-- **Hidden clue:** A pocket watch rests on the stone bridge rail, stopped at 9:40.
+- **Cliffhanger:** *"How long have you been staying for him?"*
+- **Hidden clue:** On the river bench, a silver pocket watch lies face-up, stopped at 9:40.
 - **Sets:** bridge
 - **Length:** about 65 seconds
-- **Needs building:** bridge (stone bridge over the millpond)
+- **Needs building:** none
 
 ---
 
-**EXT. THE BRIDGE: BLUE HOUR**
+**EXT. WILLOW BRIDGE: BLUE HOUR**
 
-*Hook. An iron lantern creaks softly as ROWAN sets it down on the stone bridge rail. Beside it on the stone, a pocket watch rests, stopped at 9:40.*
+*Hook. Sound of water lapping against the humped footbridge. ROWAN coils a thick rope on the ferry deck. On the river bench, a silver pocket watch lies face-up, stopped at 9:40.*
 
-**ROWAN**: I'm off after the festival.
-**ROWAN**: Got my bag packed. Leaving on the evening ferry.
-**MIRA**: Really? That soon?
-**ROWAN**: Six days left. Then I'm gone.
-**ROWAN**: Fresh start down south.
-**MIRA** *(nods)*: Me too. Just waiting for the sale.
+**ROWAN**: Last boat's tied up for the night.
+**MIRA** *(leaning on the wooden railing)*: You work late.
+**ROWAN**: Water doesn't keep office hours. [beat] Besides. Only got a few days left of doing it.
+**MIRA**: You're leaving Willowmere?
+**ROWAN**: Ferry's going up for sale. I'm off down south right after the festival. Clean break.
 
-*Across the bridge rail, PIP rolls a brass coin along the wooden ledge. He doesn't look up.*
+*PIP skitters onto the humped bridge, clutching a delivery coin bag.*
 
-**PIP** *(turn)*: He says that every year.
-**PIP**: He was leaving after the festival when I was five.
-**PIP**: He never goes anywhere.
+**PIP**: He says that every year.
+**MIRA**: Does he?
+**PIP**: Every single autumn. He tells June, he tells the Mayor, he tells anyone who'll listen.
+**PIP**: Ask him about the train ticket in his coat.
 
-*Rowan stops. A quiet beat. Across the millpond, a light clicks on in a cottage window. A shadowy figure looks out through the glass.*
+*Turn. Rowan stops coiling the rope. Silence on the bridge. Across the water, a warm light turns on in the upstairs window of the Marsh house. ABEL MARSH stands quietly watching the river.*
 
 **MIRA** *(softly)*: Rowan?
-**ROWAN**: Dad forgets where the kitchen is if I'm late.
-**ROWAN**: He thinks it's 1994 most evenings.
+**ROWAN**: He bought it three years ago.
+**ROWAN**: My dad thinks it's nineteen-ninety-four. He asks when the last ferry comes in. Every single night at eight.
 
-*Mira looks from the window across the water back to Rowan. The piano bed drops out.*
+*Mira looks across at the window, then back to Rowan.*
 
-**ROWAN**: I've been gone for years.
+**MIRA**: Why tell everyone you're going?
+**ROWAN**: Because if I stop saying it... then this is just my life.
 
-*On Mira as it lands. Rowan picks up his lantern, the yellow beam swaying across the water.*
+*A beat. Across the millstream, Abel waves a slow, gentle hand at the dark river.*
 
-**MIRA**: How long have you been caring for him alone?
-**ROWAN** *(a tired, gentle smile)*: Long enough to know a trap when I see one.
-**ROWAN**: What about you, Mira?
-**ROWAN**: Are you selling that cottage to leave... or to run?
-
-*On Mira's face as the question hangs in the blue light.*
+**MIRA**: How long have you been staying for him?
 
 *... Sting. Black. End card: "Part 6: Fine".*

@@ -12,6 +12,8 @@ export const SPEAKER_COLOR: Record<VoiceId, string> = {
   mayor: "#e7a0cc",
   gran: "#c8b6f0", // soft lavender: a voice from somewhere else
   hollins: "#a8c4e8", // cool city blue
+  abel: "#cfe3c4", // Rowan's green, faded
+  mum: "#f5c8a8", // warm peach: family, from far away
 };
 
 // Word-by-word captions, the way people watch Shorts with the sound off:

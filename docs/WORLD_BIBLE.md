@@ -45,9 +45,11 @@ Each episode has:
 | **Mira's cottage** (Gran's) | Home base, and the thing she's trying to sell. Full of Gran's notes |
 | **The Crumb & Kettle** (bakery) | Where the village talks, and where June hides how bad things are |
 | **Village square + old well** | Public life: announcements, accusations, the festival |
-| **Willow bridge & millpond** | Honest conversations. People say true things on the bridge |
-| **Tobin's workshop** | Clocks, clutter and the past |
-| **Lantern Hill** | The view over the valley; the finale |
+| **Willow bridge & millpond** | Honest conversations. People say true things on the bridge. Rowan's boat; the Marsh house across the water, his father at the upstairs window |
+| **Tobin's workshop** | Clocks, clutter and the past: a wall of clocks all going, none agreeing |
+| **Lantern Hill** | The view over the valley; the finale. Lanterns strung from the old oak |
+
+Built so far: the square, Gran's garden and kitchen, Mira's city flat, the willow bridge, Tobin's workshop and Lantern Hill (`npm run pipeline -- catalog` lists everything a script can use). Heard only on the phone: Gran (voicemail) and Mira's mum.
 
 **Rules of the world**
 - No villains. Everyone has a reason, even the people who make it worse.
@@ -67,6 +69,7 @@ Each episode has:
 | **Pip**, 11 | Runs errands for everyone. Says what adults won't | Cheek | His mum works two jobs; he's saving every coin for something |
 | **Mayor Bramble**, 58 | Fussy, kind, overwhelmed | The festival will save everything | The council is broke. He's the one who invited the developer |
 | **Julian Hollins**, 38 | Hollins Developments, down from the city. Charming, unhurried, generous on paper | "No pressure at all. Take your time." | He's been quietly buying up the village, one quiet sale at a time. He knew Mira's name before she arrived |
+| **Abel Marsh**, 71 | Rowan's father, the old ferryman. Dementia: he drifts, repeats himself, sometimes thinks it's thirty years ago | Watches the river from his upstairs window, every evening | Nothing; he's past hiding. Rowan hides *him* |
 | **Biscuit** | June's cat | Steals things | Nothing. Biscuit is the one honest creature in the village |
 
 **Relationships**

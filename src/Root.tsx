@@ -11,6 +11,7 @@ import { Expressions } from "./scenes/Expressions";
 import { LookBook } from "./scenes/LookBook";
 import { ReviewSheet, SHEET } from "./scenes/ReviewSheet";
 import { VibeTest } from "./scenes/VibeTest";
+import { SetBook, setBookSize, type SetBookProps } from "./scenes/SetBook";
 import { DURATION as VIBE_DURATION } from "./scenes/vibeTest.timeline";
 
 export const RemotionRoot: React.FC = () => {
@@ -29,6 +30,16 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ episodeId: episodes[0].id, frames: [0], labels: [""] }}
       />
       <Composition id="LookBook" component={withFonts(LookBook)} durationInFrames={30} fps={30} width={1080} height={1920} />
+      <Composition
+        id="SetBook"
+        component={withFonts(SetBook)}
+        durationInFrames={30}
+        fps={30}
+        width={1620}
+        height={1920}
+        defaultProps={{ location: "bridge" } as SetBookProps}
+        calculateMetadata={({ props }) => ({ ...setBookSize(props.location, props.times) })}
+      />
       <Composition id="CastPortraits" component={withFonts(CastPortraits)} durationInFrames={20} fps={30} width={1920} height={1280} />
       {/* The channel: profile picture, banner and trailer (npm run render:brand) */}
       <Composition id="ProfilePicture" component={withFonts(ProfilePicture)} durationInFrames={1} fps={30} width={800} height={800} />

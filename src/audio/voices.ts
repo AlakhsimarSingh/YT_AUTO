@@ -17,12 +17,15 @@ export const ENGINE: Engine = "chatterbox";
 // Kokoro voice (also used to record the Chatterbox reference), how much
 // each character emotes by default, and `pace`: slower (-) or quicker (+)
 // than the emotion alone would make them.
-export type VoiceSpec = { voice: string; speed: number; expressiveness: number; pace?: number };
+// `pitch`: the reference clip is resampled by this much (0.9 = deeper and
+// older), so a character can share a Kokoro voice with someone and still not
+// sound like them (Kokoro has only four British men).
+export type VoiceSpec = { voice: string; speed: number; expressiveness: number; pace?: number; pitch?: number };
 
 // People only ever heard, never seen (on a voicemail, through a door).
-export type OffscreenVoice = "gran";
+export type OffscreenVoice = "gran" | "mum";
 export type VoiceId = CastId | OffscreenVoice;
-export const offscreenNames: Record<OffscreenVoice, string> = { gran: "Gran · voicemail" };
+export const offscreenNames: Record<OffscreenVoice, string> = { gran: "Gran · voicemail", mum: "Mum · on the phone" };
 
 // Mira is American: she's the outsider. The villagers are British.
 export const casting: Record<VoiceId, VoiceSpec> = {
@@ -34,6 +37,8 @@ export const casting: Record<VoiceId, VoiceSpec> = {
   pip: { voice: "bf_lily", speed: 1.08, expressiveness: 0.9 },
   hollins: { voice: "bm_lewis", speed: 0.98, expressiveness: 0.5 }, // smooth, unhurried, always pleasant
   gran: { voice: "bf_alice", speed: 0.86, expressiveness: 0.6, pace: -0.15 }, // warm, unhurried, a little tired
+  abel: { voice: "bm_daniel", speed: 0.82, expressiveness: 0.45, pace: -0.2, pitch: 0.88 }, // Rowan's voice, older: slow, drifting
+  mum: { voice: "af_sarah", speed: 1.0, expressiveness: 0.6 }, // American like Mira; brisk, careful, holding something back
 };
 
 // How each emotion changes delivery: more or less intensity, and slower or

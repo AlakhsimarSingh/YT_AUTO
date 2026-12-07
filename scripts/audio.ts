@@ -5,8 +5,9 @@
 //                                       from its music cues (light / tension / tender)
 
 import { mkdirSync, rmSync } from "node:fs";
-import { AMBIENCE, AMBIENCE_CITY_RAIN, AMBIENCE_EVENING, AMBIENCE_RAIN, FLOORS, FLUTTER_VARIANTS, flutterFile, scoreFile, sfxFile, stepFile, STEP_VARIANTS } from "../src/audio/sounds";
+import { AMBIENCE, AMBIENCE_CITY_RAIN, AMBIENCE_CLOCKS, AMBIENCE_EVENING, AMBIENCE_RAIN, AMBIENCE_STREAM, FLOORS, FLUTTER_VARIANTS, flutterFile, scoreFile, sfxFile, stepFile, STEP_VARIANTS } from "../src/audio/sounds";
 import { footstep } from "./footsteps";
+import { clocksBed, streamBed } from "./ambiences";
 import { compileEpisode } from "../src/director/episode";
 import type { CastId } from "../src/characters/cast";
 import type { Mood } from "../src/director/types";
@@ -501,6 +502,7 @@ const MOTIFS: Record<CastId, [number, number, number][]> = {
   rowan: [[57, 0, 2], [64, 2, 2], [69, 4, 3]], // open water
   pip: [[79, 0, 0.5], [81, 0.5, 0.5], [83, 1, 1.5]], // up, quick
   hollins: [[62, 0, 1], [61, 1, 1], [62, 2, 0.5], [68, 2.5, 2.5]], // polite, then the tritone
+  abel: [[57, 0, 2], [64, 2, 2], [62, 4, 4]], // Rowan's open water, but it doesn't arrive: it drifts back
 };
 
 const phrase = (out: Stereo, at: number, notes: [number, number, number][], beat: number, velocity: number) => {
@@ -556,6 +558,8 @@ const main = async () => {
   save(`public/${AMBIENCE_RAIN}`, rainBed(60));
   save(`public/${AMBIENCE_EVENING}`, eveningBed(60));
   save(`public/${AMBIENCE_CITY_RAIN}`, cityRainBed(60));
+  save(`public/${AMBIENCE_CLOCKS}`, clocksBed(60));
+  save(`public/${AMBIENCE_STREAM}`, streamBed(60));
   // Footsteps for every kind of floor; old files go, so nothing stale is played.
   rmSync("public/audio/steps", { recursive: true, force: true });
   mkdirSync("public/audio/steps", { recursive: true });

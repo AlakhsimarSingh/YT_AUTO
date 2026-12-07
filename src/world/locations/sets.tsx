@@ -1,9 +1,12 @@
 import type { Palette } from "../../lib/palette";
 import type { Shown } from "../writing";
+import { BridgeSet } from "./BridgeSet";
 import { FlatSet } from "./FlatSet";
 import { GardenSet } from "./GardenSet";
+import { HillSet } from "./HillSet";
 import { KitchenSet } from "./KitchenSet";
 import { SquareSet } from "./SquareSet";
+import { WorkshopSet } from "./WorkshopSet";
 
 // Rendering for each location id (the data lives in ./<id>.ts).
 // `hidden`: set props the script has taken away by now (a phone picked up).
@@ -22,4 +25,7 @@ export const sets: Record<string, React.FC<SetProps>> = {
   garden: GardenSet,
   kitchen: KitchenSet,
   flat: FlatSet,
+  bridge: BridgeSet,
+  workshop: WorkshopSet,
+  hill: HillSet,
 };

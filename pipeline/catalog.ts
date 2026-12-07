@@ -21,6 +21,7 @@ export const CAST_NOTES: Record<keyof typeof cast, string> = {
   pip: "Pip, 11, runs errands for everyone. Blunt, cheeky, says what adults won't.",
   mayor: "Mayor Bramble, 58, fussy, kind, overwhelmed by the festival. Carries a clipboard.",
   hollins: "Julian Hollins, 38, from Hollins Developments in the city. Charming, unhurried, quietly buying up the village. The antagonist.",
+  abel: "Abel Marsh, 71, Rowan's father, the old ferryman. Has dementia: drifts, repeats himself, sometimes thinks it's thirty years ago. Gentle. Watches the river from his upstairs window. Seen rarely.",
 };
 
 const SFX_NOTES: Record<keyof typeof SFX_SECONDS, string> = {

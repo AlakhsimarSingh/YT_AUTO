@@ -51,3 +51,63 @@ describe("footsteps sound like feet, not knocks", () => {
     expect(missing).toEqual([]);
   });
 });
+
+// --- place sounds -------------------------------------------------------------------------------
+import { clocksBed, streamBed } from "../scripts/ambiences";
+
+// Loudness in 5 ms frames, in dB below the loudest frame.
+const framesDb = (s: Float32Array) => {
+  const hop = Math.round(0.005 * SR);
+  const rms: number[] = [];
+  for (let i = 0; i + hop <= s.length; i += hop) {
+    let e = 0;
+    for (let j = i; j < i + hop; j++) e += s[j] * s[j];
+    rms.push(Math.sqrt(e / hop) + 1e-12);
+  }
+  const top = Math.max(...rms);
+  return rms.map((r) => 20 * Math.log10(r / top));
+};
+// Distinct events: frames that jump up by 12 dB over the frame before.
+const onsets = (db: number[]) => db.filter((d, i) => i > 0 && d > -30 && d - db[i - 1] > 12).length;
+const zeroCrossingHz = (s: Float32Array) => {
+  let z = 0;
+  for (let i = 1; i < s.length; i++) if ((s[i - 1] < 0) !== (s[i] < 0)) z++;
+  return (z / 2) * (SR / s.length);
+};
+// No click where the loop joins: the jump across the seam is no bigger than
+// the sound's own ordinary steps (its 99th-percentile sample-to-sample step).
+const seamJump = (s: Float32Array) => {
+  const steps: number[] = [];
+  for (let i = 1; i < s.length; i += 7) steps.push(Math.abs(s[i] - s[i - 1]));
+  steps.sort((a, b) => a - b);
+  return Math.abs(s[0] - s[s.length - 1]) / steps[Math.floor(steps.length * 0.99)];
+};
+
+describe("place sounds are what they claim to be", () => {
+  const clocks = clocksBed(20).L;
+  const stream = streamBed(20).L;
+
+  it("the workshop is clocks: separate short ticks, several a second, silence between", () => {
+    const db = framesDb(clocks);
+    const perSecond = onsets(db) / 20;
+    expect(perSecond).toBeGreaterThan(5); // six clocks at their own beats: about ten ticks a second
+    expect(perSecond).toBeLessThan(16);
+    // Ticks are clicks, not a hum: most of the time the room is quiet.
+    expect(db.filter((d) => d > -20).length / db.length).toBeLessThan(0.35);
+  });
+
+  it("the stream is running water: continuous, unpitched, mid-bright (not hiss, not rumble)", () => {
+    const db = framesDb(stream);
+    expect(db.filter((d) => d > -20).length / db.length).toBeGreaterThan(0.7);
+    const m = measure(stream.slice(SR * 5, SR * 6));
+    expect(m.periodicity).toBeLessThan(0.5); // no single ringing pitch
+    const hz = zeroCrossingHz(stream.slice(SR * 2, SR * 12));
+    expect(hz).toBeGreaterThan(150);
+    expect(hz).toBeLessThan(2500);
+  });
+
+  it("both loop without a click at the seam", () => {
+    expect(seamJump(clocks)).toBeLessThan(1.5);
+    expect(seamJump(stream)).toBeLessThan(1.5);
+  });
+});

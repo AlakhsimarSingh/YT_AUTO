@@ -24,6 +24,7 @@
     "render:portraits": "npm run check && remotion still CastPortraits out/cast-portraits.png --frame=10",
     "render:faces": "npm run check && remotion still Expressions out/expressions.png --frame=10",
     "still:vibe": "remotion still VibeTest out/vibe-test.png --frame=150",
+    "render:set": "tsx scripts/setbook.ts",
     "typecheck": "tsc --noEmit",
     "render:brand": "npm run check && remotion still ProfilePicture out/brand/profile-picture.png && remotion still ChannelBanner out/brand/youtube-banner.png && remotion render Trailer out/brand/trailer.mp4",
     "pipeline": "tsx pipeline/cli.ts",

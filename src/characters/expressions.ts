@@ -9,7 +9,8 @@ export const emotions = {
   angry: { browAngle: -0.55, browHeight: -0.015, eyeOpen: 0.78, happyEyes: 0, mouthCurve: -0.7, mouthOpen: 0, mouthWidth: 1.05, blush: 0.35 },
   surprised: { browAngle: 0.15, browHeight: 0.045, eyeOpen: 1.3, happyEyes: 0, mouthCurve: 0, mouthOpen: 0.7, mouthWidth: 0.7, blush: 0.3 },
   worried: { browAngle: 0.42, browHeight: 0.02, eyeOpen: 1.05, happyEyes: 0, mouthCurve: -0.45, mouthOpen: 0, mouthWidth: 0.8, blush: 0.25 },
-  suspicious: { browAngle: -0.3, browHeight: -0.01, eyeOpen: 0.5, happyEyes: 0, mouthCurve: 0.35, mouthOpen: 0, mouthWidth: 0.85, blush: 0.2 },
+  // Distrust, not a smirk: narrowed eyes, lips pressed flat (a smile here read as smug).
+  suspicious: { browAngle: -0.3, browHeight: -0.01, eyeOpen: 0.5, happyEyes: 0, mouthCurve: -0.05, mouthOpen: 0, mouthWidth: 0.7, blush: 0.2 },
   shy: { browAngle: 0.28, browHeight: 0.01, eyeOpen: 0.85, happyEyes: 0.4, mouthCurve: 0.55, mouthOpen: 0, mouthWidth: 0.8, blush: 1 },
 } satisfies Record<string, FaceState>;
 
