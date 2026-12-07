@@ -15,9 +15,10 @@ Everything is public, like the repo: anyone with the link can watch the dashboar
 
 1. **The AI key.** Repo → **Settings → Secrets and variables → Actions → New repository secret**. Name `LLM_API_KEY`, value: your Google AI Studio key (the one in `pipeline/.env`).
 2. **The website.** Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. **First run.** Repo → **Actions → Studio → Run workflow**. The first run installs the voice tools and models (~15 minutes; later runs reuse them), then starts working.
-4. **Your phone.** Open the site, then **Share → Add to Home Screen**. To change things from it: github.com → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**: repository access **Only select repositories → YT_AUTO**, permissions **Actions: Read and write**, nothing else. Paste it in the app's **Settings → GitHub key**. It stays on that phone. That key can start the studio's job and nothing more.
-5. **The videos made on the laptop** (optional). Repo → **Releases → Draft a new release**, tag `studio`, tick **Set as a pre-release**, attach the `.mp4` files from `out/`, publish. Skip this and the studio re-renders them itself.
+3. **Switch it on.** Same page, **Variables** tab → **New repository variable**: name `STUDIO_ON`, value `true`. (Until then the hourly runs do nothing, so the laptop and GitHub never both make episodes. Set it to `false` to hand back to the laptop.)
+4. **First run.** Repo → **Actions → Studio → Run workflow**. The first run installs the voice tools and models (~15 minutes; later runs reuse them), then starts working.
+5. **Your phone.** Open the site, then **Share → Add to Home Screen**. To change things from it: github.com → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**: repository access **Only select repositories → YT_AUTO**, permissions **Actions: Read and write**, nothing else. Paste it in the app's **Settings → GitHub key**. It stays on that phone. That key can start the studio's job and nothing more.
+6. **The videos made on the laptop** (optional). Repo → **Releases → Draft a new release**, tag `studio`, tick **Set as a pre-release**, attach the `.mp4` files from `out/`, publish. Skip this and the studio re-renders them itself.
 
 ## One studio at a time
 

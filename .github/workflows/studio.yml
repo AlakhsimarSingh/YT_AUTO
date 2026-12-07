@@ -32,6 +32,10 @@ permissions:
 
 jobs:
   studio:
+    # Off until you switch it on (Settings -> Secrets and variables -> Actions
+    # -> Variables: STUDIO_ON = true), so the laptop and GitHub never both make
+    # episodes. Starting it by hand (Run workflow) always works.
+    if: ${{ vars.STUDIO_ON == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     environment:
